@@ -1,0 +1,1 @@
+fasttext-community==0.11.9

@@ -1,0 +1,38 @@
+{
+  "origem": {
+    "caminho": "D:\\TCC_LRCLIB\\lrclib-db-dump-20261012T090639Z.sqlite3",
+    "bytes": 261755867136,
+    "mtime_ns": 1793112801795482900
+  },
+  "configuracao": {
+    "versao": 2,
+    "modelo_sha256": "7e69ec5451bc261cc7844e49e4792a85d7f09c06789ec800fc4a44aec362764e",
+    "referencia_sha256": "2497c2d20e00802d13ae7c441ca9fc4e33630a94281300a444177fff21a96584"
+  },
+  "iniciado_em": "2026-11-05T03:48:38+00:00",
+  "atualizado_em": "2026-11-05T05:02:07+00:00",
+  "status": "concluido",
+  "ultimo_track_id": 39053376,
+  "max_track_id": 39053376,
+  "total_faixas": 33714178,
+  "faixas_analisadas": 33714178,
+  "textos_avaliados_sem_cache": 26197693,
+  "contagens": {
+    "outro_idioma": 26840491,
+    "revisar": 3172849,
+    "instrumental": 3195220,
+    "sem_letra": 5658,
+    "pt_consistente": 499960,
+    "pt_nao_resolvido": 156597,
+    "pt_br_referencia": 335971,
+    "pt_ambiguo": 7392
+  },
+  "artistas_na_referencia": 18857,
+  "criterio_idioma": ">=60 palavras; pt >=0.90 no agregado e pt >=0.80 em cada um dos tres trechos; mesmo criterio do diagnostico.",
+  "criterio_brasil": "Nome/alias ou artista principal associado a entidade da referencia BR; origem desconhecida e homonimos separados.",
+  "criterio_versoes": "Artista resolvido + titulo-base; conflitos de letra separados. Correspondencia por nomes nao elimina todos os homonimos.",
+  "banco_resultados": "C:\\Users\\Concursos Felipe\\Documents\\ChatGPT\\Redes Neurais\\resultados_brasileiros\\base_brasileira.sqlite3",
+  "musicas_brasileiras_agrupadas": 137332,
+  "grupos_com_conflito_letra": 593,
+  "artistas_br_na_base": 4788
+}

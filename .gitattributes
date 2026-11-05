@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+referencias_artistas/artistas_br.json -text whitespace=cr-at-eol linguist-generated=true

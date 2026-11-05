@@ -1,0 +1,27 @@
+{
+  "origem": {
+    "caminho": "D:\\TCC_LRCLIB\\lrclib-db-dump-20261012T090639Z.sqlite3",
+    "bytes": 261755867136,
+    "mtime_ns": 1793112801795482900
+  },
+  "configuracao": {
+    "versao": 1,
+    "min_score": 0.5,
+    "modelo_sha256": "7e69ec5451bc261cc7844e49e4792a85d7f09c06789ec800fc4a44aec362764e"
+  },
+  "iniciado_em": "2026-11-05T02:46:46+00:00",
+  "atualizado_em": "2026-11-05T02:56:18+00:00",
+  "status": "concluido",
+  "ultimo_track_id": 39053376,
+  "max_track_id": 39053376,
+  "faixas_analisadas": 33714178,
+  "titulos_selecionados": 434156,
+  "letras_extraidas": 419040,
+  "sem_letra_ou_instrumentais": 15116,
+  "inferencias_modelo": 21878355,
+  "segundos_processamento": 552.3236560932128,
+  "metodo": "Idioma do titulo: fastText lid.176; letras nao classificadas.",
+  "aviso": "Candidatas: pode haver falsos positivos e musicas em portugues excluidas.",
+  "titulos_distintos_selecionados": 154319,
+  "artistas_distintos_selecionados": 77339
+}

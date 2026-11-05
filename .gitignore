@@ -1,0 +1,16 @@
+.venv/
+.tmp/
+__pycache__/
+modelos/
+/resultados*/
+testes_temporarios/
+referencias_artistas/*
+!referencias_artistas/artistas_br.json
+!referencias_artistas/README.md
+diagnostico_titulos/*.json*
+*.log
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+.env
+.env.*

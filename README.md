@@ -1,0 +1,59 @@
+# Letras brasileiras no LRCLIB
+
+Primeira versão do projeto da disciplina de Redes Neurais. Extração de letras
+em português de artistas associados ao Brasil, a partir do dump SQLite do LRCLIB.
+
+## Resultado
+
+| Medida | Quantidade |
+| --- | ---: |
+| Faixas analisadas | 33.714.178 |
+| Registros com português consistente | 499.960 |
+| Registros com artista na referência brasileira | 335.971 |
+| Grupos finais de música e artista | 137.332 |
+| Artistas na base final | 4.788 |
+
+Os [relatórios e resumos da execução](docs/resultados_brasileiros/RELATORIO_FINAL.md)
+estão incluídos nesta versão.
+
+## Como fizemos
+
+1. Testamos um filtro pelo título, mas a auditoria encontrou muitos falsos positivos.
+2. Percorremos o dump inteiro e classificamos a letra com fastText `lid.176.bin`.
+3. Exigimos pelo menos 60 palavras, score de português >= 0,90 no agregado e
+   >= 0,80 em cada uma de três partes da letra.
+4. Cruzamos nomes e aliases com uma referência Wikidata/MusicBrainz de 18.857 artistas.
+5. Agrupamos versões por artista e título-base. Dúvidas de idioma, origem e
+   conflitos de letra ficaram separados da base principal.
+
+O filtro é automático. A referência não cobre todos os artistas brasileiros
+e a correspondência por nome pode ter homônimos.
+
+## Executar
+
+Requer Python 3.11 ou superior e o dump original disponível no computador.
+No PowerShell, dentro da pasta do projeto:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe .\extrair_base_brasileira.py --banco 'D:\TCC_LRCLIB\lrclib-db-dump-20261012T090639Z.sqlite3' --processos 8
+```
+
+O modelo é baixado na primeira execução. O catálogo de artistas utilizado já
+está incluído. Os resultados são salvos em `resultados_brasileiros`. Para retomar
+uma execução interrompida, repita o comando.
+
+## Arquivos
+
+- `extrair_base_brasileira.py`: processamento completo e agrupamento.
+- `preparar_artistas_br.py`: coleta das referências públicas de artistas.
+- `extrair_por_titulo.py` e `diagnosticar_selecao.py`: primeira abordagem e auditoria.
+- `test_*.py`: testes de seleção, retomada e agrupamento.
+- [EXECUTAR_BASE_BR.md](EXECUTAR_BASE_BR.md): instruções detalhadas.
+
+Bancos SQLite, letras, modelo, caches e ambiente Python ficam fora do Git.
+O repositório guarda o código, o catálogo consolidado, a documentação e os resumos.
+
+Próxima etapa: cruzar a base com o Spotify para obter o lançamento do álbum
+e outros metadados disponíveis.
