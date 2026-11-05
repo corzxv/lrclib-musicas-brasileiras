@@ -1,0 +1,24 @@
+{
+  "atualizado_em": "2026-11-05T12:09:00+00:00",
+  "total_musicas": 137332,
+  "musicas_por_status": {
+    "encontrada_com_data": 1063,
+    "encontrada_sem_data": 25,
+    "nao_encontrada": 219,
+    "pendente": 135994,
+    "revisar_correspondencia": 31
+  },
+  "artistas_por_status": {
+    "concluido": 5,
+    "pendente": 4783
+  },
+  "com_data": 1063,
+  "com_genero": 1255,
+  "com_data_sem_repeticao_catalogo": 771,
+  "todos_preservados": true,
+  "fonte": "MusicBrainz",
+  "criterio_data": "Menor data conhecida entre gravacoes aceitas por titulo e artista; nao e data de composicao.",
+  "status": "parcial",
+  "requisicoes_nesta_execucao": 0,
+  "respostas_cache_nesta_execucao": 0
+}

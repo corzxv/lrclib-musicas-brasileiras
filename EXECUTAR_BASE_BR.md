@@ -165,10 +165,9 @@ a quantidade final é desconhecida. A leitura é por lotes e o cache é limitado
 
 ## Próxima etapa
 
-Depois da seleção, o cruzamento com o Spotify usará a data de lançamento do
-álbum conforme combinado, com ID e fonte. Gênero será aproveitado somente
-quando estiver disponível. Nenhuma dessas consultas é necessária para esta
-varredura produzir a base de letras.
+Depois da seleção, use `enriquecer_musicbrainz.py` para buscar datas de lançamento
+e gêneros no MusicBrainz, preservando as músicas sem metadados. As instruções
+estão em [COLETAR_METADADOS.md](COLETAR_METADADOS.md).
 
 ## Fontes
 

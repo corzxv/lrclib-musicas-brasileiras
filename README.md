@@ -1,6 +1,6 @@
 # Letras brasileiras no LRCLIB
 
-Primeira versão do projeto da disciplina de Redes Neurais. Extração de letras
+Projeto da disciplina de Redes Neurais. Extração de letras
 em português de artistas associados ao Brasil, a partir do dump SQLite do LRCLIB.
 
 ## Resultado
@@ -48,6 +48,7 @@ uma execução interrompida, repita o comando.
 
 - `extrair_base_brasileira.py`: processamento completo e agrupamento.
 - `preparar_artistas_br.py`: coleta das referências públicas de artistas.
+- `enriquecer_musicbrainz.py`: datas de lançamento e gêneros, com cache e retomada.
 - `extrair_por_titulo.py` e `diagnosticar_selecao.py`: primeira abordagem e auditoria.
 - `test_*.py`: testes de seleção, retomada e agrupamento.
 - [EXECUTAR_BASE_BR.md](EXECUTAR_BASE_BR.md): instruções detalhadas.
@@ -55,5 +56,14 @@ uma execução interrompida, repita o comando.
 Bancos SQLite, letras, modelo, caches e ambiente Python ficam fora do Git.
 O repositório guarda o código, o catálogo consolidado, a documentação e os resumos.
 
-Próxima etapa: cruzar a base com o Spotify para obter o lançamento do álbum
-e outros metadados disponíveis.
+## Datas e gêneros
+
+Para os metadados do experimento, usamos MusicBrainz. A base inteira é mantida,
+com datas ausentes sinalizadas e fontes registradas. Não exige chave de API.
+
+```powershell
+.\.venv\Scripts\python.exe .\enriquecer_musicbrainz.py
+```
+
+Veja [COLETAR_METADADOS.md](COLETAR_METADADOS.md) para consulta do andamento,
+exportação das letras com os metadados e critérios de correspondência.
