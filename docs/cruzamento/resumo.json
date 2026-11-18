@@ -1,0 +1,42 @@
+{
+  "status": "concluido",
+  "obtido_em": "2026-11-18T00:10:04+00:00",
+  "modo": "csv_completo",
+  "semente": null,
+  "origens": {
+    "csv": {
+      "caminho": "C:\\Users\\Concursos Felipe\\Documents\\UnB\\TCC\\data\\raw\\spotify\\spotify_data.csv",
+      "bytes": 175822041,
+      "mtime_ns": 1787015309565027200
+    },
+    "base_lrclib": {
+      "caminho": "C:\\Users\\Concursos Felipe\\Documents\\ChatGPT\\Redes Neurais\\resultados_brasileiros\\base_brasileira.sqlite3",
+      "bytes": 1744650240,
+      "mtime_ns": 1793854933822342900
+    }
+  },
+  "escopo": "Selecao brasileira LRCLIB; nao consulta o dump completo nesta etapa.",
+  "linhas_no_csv": 1159764,
+  "linhas_processadas": 1159764,
+  "contagens": {
+    "sem_artista_no_recorte": 1118224,
+    "encontrada": 18557,
+    "sem_titulo_no_recorte": 22159,
+    "revisar_duracao": 746,
+    "revisar_multiplos_grupos": 78
+  },
+  "metodos_dos_matches": {
+    "caixa_espacos": 15219,
+    "acentos_pontuacao": 3338
+  },
+  "musicas_unicas_por_artista": 17239,
+  "letras_unicas_por_artista": 17942,
+  "textos_distintos_globais": 17913,
+  "artistas_identificados": 1045,
+  "versoes_lrclib_indexadas": 331849,
+  "tolerancia_duracao_seg": 5,
+  "segundos": 41.67,
+  "criterio_unicidade": "Principal: grupo de artista + titulo-base da extracao. Auxiliar: artista + hash do texto. Nao comprova composicoes unicas.",
+  "criterio_representante": "Match mais estrito, menor diferenca de duracao e maior popularidade; ano e genero originais preservados.",
+  "aviso_ano": "year e mantido conforme o Kaggle; nao e interpretado como ano de composicao."
+}

@@ -49,6 +49,7 @@ uma execução interrompida, repita o comando.
 - `extrair_base_brasileira.py`: processamento completo e agrupamento.
 - `preparar_artistas_br.py`: coleta das referências públicas de artistas.
 - `enriquecer_musicbrainz.py`: datas de lançamento e gêneros, com cache e retomada.
+- `cruzar_spotify_lrclib.py`: cruzamento local do CSV Kaggle com as letras brasileiras.
 - `extrair_por_titulo.py` e `diagnosticar_selecao.py`: primeira abordagem e auditoria.
 - `test_*.py`: testes de seleção, retomada e agrupamento.
 - [EXECUTAR_BASE_BR.md](EXECUTAR_BASE_BR.md): instruções detalhadas.
@@ -67,3 +68,16 @@ com datas ausentes sinalizadas e fontes registradas. Não exige chave de API.
 
 Veja [COLETAR_METADADOS.md](COLETAR_METADADOS.md) para consulta do andamento,
 exportação das letras com os metadados e critérios de correspondência.
+
+## Cruzamento com o CSV Kaggle
+
+O cruzamento usa artista, título e duração das versões aprovadas. Preserva o CSV
+inteiro com os status e gera uma linha por grupo de música e artista.
+Foram encontradas 18.557 faixas, reunidas em 17.239 grupos de 1.045 artistas.
+
+```powershell
+.\.venv\Scripts\python.exe .\cruzar_spotify_lrclib.py
+```
+
+Veja [CRUZAR_BASES.md](CRUZAR_BASES.md) para os arquivos gerados, critérios e
+limitações dos anos e gêneros informados no CSV.
