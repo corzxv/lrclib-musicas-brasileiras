@@ -50,6 +50,7 @@ uma execução interrompida, repita o comando.
 - `preparar_artistas_br.py`: coleta das referências públicas de artistas.
 - `enriquecer_musicbrainz.py`: datas de lançamento e gêneros, com cache e retomada.
 - `cruzar_spotify_lrclib.py`: cruzamento local do CSV Kaggle com as letras brasileiras.
+- `auditar_base.py`: conferência de anos e distribuição por período, gênero e artista.
 - `extrair_por_titulo.py` e `diagnosticar_selecao.py`: primeira abordagem e auditoria.
 - `test_*.py`: testes de seleção, retomada e agrupamento.
 - [EXECUTAR_BASE_BR.md](EXECUTAR_BASE_BR.md): instruções detalhadas.
@@ -81,3 +82,16 @@ Foram encontradas 18.557 faixas, reunidas em 17.239 grupos de 1.045 artistas.
 
 Veja [CRUZAR_BASES.md](CRUZAR_BASES.md) para os arquivos gerados, critérios e
 limitações dos anos e gêneros informados no CSV.
+
+## Auditoria para o primeiro experimento
+
+A auditoria preserva os 17.239 grupos e registra as divergências de datas.
+As cinco faixas têm de 2.712 a 3.979 grupos. Os anos representam o cadastro do
+Kaggle e podem refletir relançamentos de letras antigas.
+
+```powershell
+.\.venv\Scripts\python.exe .\auditar_base.py
+```
+
+Veja [AUDITAR_BASE.md](AUDITAR_BASE.md) para consultar o relatório, gráficos e
+casos sinalizados. Não há treinamento de rede nesta etapa.

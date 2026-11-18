@@ -1,0 +1,2 @@
+# Opcional, apenas para os graficos da auditoria.
+matplotlib==3.11.2

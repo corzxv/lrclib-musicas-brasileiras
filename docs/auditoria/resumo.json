@@ -1,0 +1,595 @@
+{
+  "grupos": 17239,
+  "artistas": 1045,
+  "generos": 35,
+  "ano_min": 2000,
+  "ano_max": 2023,
+  "campos_ausentes": {},
+  "textos_distintos": 17121,
+  "grupos_com_mais_de_um_ano": 985,
+  "grupos_que_cruzam_periodos": 701,
+  "representante_nao_e_ano_minimo": 400,
+  "mudam_periodo_se_usar_ano_minimo": 276,
+  "grupos_com_mais_de_um_genero_kaggle": 50,
+  "hashes_em_mais_de_um_grupo": 115,
+  "hashes_em_periodos_diferentes": 71,
+  "grupos_com_hash_em_periodos_diferentes": 145,
+  "grupos_sinalizados_para_revisao": 1246,
+  "percentual_top3_generos": 82.4004,
+  "percentual_top5_generos": 94.8721,
+  "percentual_top10_artistas": 11.0737,
+  "artistas_presentes_em_todos_os_periodos": 82,
+  "razao_maior_menor_periodo": 1.4672,
+  "comparacao_musicbrainz": {
+    "grupos_com_data_comparavel": 177,
+    "artistas": {
+      "Luiz Gonzaga": 147,
+      "Anitta": 30
+    },
+    "mesmo_ano": 38,
+    "referencia_mais_antiga": 137,
+    "referencia_mais_recente": 2,
+    "referencia_anterior_2000": 133
+  },
+  "distribuicao_periodos": [
+    {
+      "periodo": "2000-2004",
+      "anos_no_periodo": 5,
+      "grupos": 3421,
+      "percentual_total": 19.8445,
+      "media_grupos_por_ano": 684.2,
+      "artistas": 355,
+      "generos": 21,
+      "percentual_top10_artistas": 19.2341
+    },
+    {
+      "periodo": "2005-2009",
+      "anos_no_periodo": 5,
+      "grupos": 2712,
+      "percentual_total": 15.7318,
+      "media_grupos_por_ano": 542.4,
+      "artistas": 344,
+      "generos": 22,
+      "percentual_top10_artistas": 19.3215
+    },
+    {
+      "periodo": "2010-2014",
+      "anos_no_periodo": 5,
+      "grupos": 3315,
+      "percentual_total": 19.2297,
+      "media_grupos_por_ano": 663.0,
+      "artistas": 410,
+      "generos": 25,
+      "percentual_top10_artistas": 18.4314
+    },
+    {
+      "periodo": "2015-2019",
+      "anos_no_periodo": 5,
+      "grupos": 3979,
+      "percentual_total": 23.0814,
+      "media_grupos_por_ano": 795.8,
+      "artistas": 517,
+      "generos": 22,
+      "percentual_top10_artistas": 15.3556
+    },
+    {
+      "periodo": "2020-2023",
+      "anos_no_periodo": 4,
+      "grupos": 3812,
+      "percentual_total": 22.1127,
+      "media_grupos_por_ano": 953.0,
+      "artistas": 542,
+      "generos": 21,
+      "percentual_top10_artistas": 14.0609
+    }
+  ],
+  "distribuicao_anos": [
+    {
+      "ano": 2000,
+      "grupos": 835,
+      "percentual_total": 4.8437,
+      "artistas": 129,
+      "generos": 16,
+      "genero_mais_frequente": "samba",
+      "percentual_genero_mais_frequente": 38.9222
+    },
+    {
+      "ano": 2001,
+      "grupos": 714,
+      "percentual_total": 4.1418,
+      "artistas": 133,
+      "generos": 11,
+      "genero_mais_frequente": "samba",
+      "percentual_genero_mais_frequente": 37.8151
+    },
+    {
+      "ano": 2002,
+      "grupos": 586,
+      "percentual_total": 3.3993,
+      "artistas": 125,
+      "generos": 16,
+      "genero_mais_frequente": "samba",
+      "percentual_genero_mais_frequente": 38.0546
+    },
+    {
+      "ano": 2003,
+      "grupos": 650,
+      "percentual_total": 3.7705,
+      "artistas": 145,
+      "generos": 13,
+      "genero_mais_frequente": "sertanejo",
+      "percentual_genero_mais_frequente": 38.3077
+    },
+    {
+      "ano": 2004,
+      "grupos": 636,
+      "percentual_total": 3.6893,
+      "artistas": 153,
+      "generos": 15,
+      "genero_mais_frequente": "samba",
+      "percentual_genero_mais_frequente": 38.6792
+    },
+    {
+      "ano": 2005,
+      "grupos": 645,
+      "percentual_total": 3.7415,
+      "artistas": 142,
+      "generos": 16,
+      "genero_mais_frequente": "sertanejo",
+      "percentual_genero_mais_frequente": 39.6899
+    },
+    {
+      "ano": 2006,
+      "grupos": 563,
+      "percentual_total": 3.2659,
+      "artistas": 118,
+      "generos": 11,
+      "genero_mais_frequente": "samba",
+      "percentual_genero_mais_frequente": 34.9911
+    },
+    {
+      "ano": 2007,
+      "grupos": 609,
+      "percentual_total": 3.5327,
+      "artistas": 131,
+      "generos": 12,
+      "genero_mais_frequente": "samba",
+      "percentual_genero_mais_frequente": 37.4384
+    },
+    {
+      "ano": 2008,
+      "grupos": 404,
+      "percentual_total": 2.3435,
+      "artistas": 106,
+      "generos": 11,
+      "genero_mais_frequente": "sertanejo",
+      "percentual_genero_mais_frequente": 41.3366
+    },
+    {
+      "ano": 2009,
+      "grupos": 491,
+      "percentual_total": 2.8482,
+      "artistas": 106,
+      "generos": 15,
+      "genero_mais_frequente": "sertanejo",
+      "percentual_genero_mais_frequente": 39.7149
+    },
+    {
+      "ano": 2010,
+      "grupos": 439,
+      "percentual_total": 2.5466,
+      "artistas": 98,
+      "generos": 11,
+      "genero_mais_frequente": "sertanejo",
+      "percentual_genero_mais_frequente": 58.0866
+    },
+    {
+      "ano": 2011,
+      "grupos": 475,
+      "percentual_total": 2.7554,
+      "artistas": 96,
+      "generos": 14,
+      "genero_mais_frequente": "sertanejo",
+      "percentual_genero_mais_frequente": 42.9474
+    },
+    {
+      "ano": 2012,
+      "grupos": 728,
+      "percentual_total": 4.223,
+      "artistas": 154,
+      "generos": 16,
+      "genero_mais_frequente": "sertanejo",
+      "percentual_genero_mais_frequente": 43.956
+    },
+    {
+      "ano": 2013,
+      "grupos": 737,
+      "percentual_total": 4.2752,
+      "artistas": 162,
+      "generos": 14,
+      "genero_mais_frequente": "sertanejo",
+      "percentual_genero_mais_frequente": 48.8467
+    },
+    {
+      "ano": 2014,
+      "grupos": 936,
+      "percentual_total": 5.4295,
+      "artistas": 193,
+      "generos": 15,
+      "genero_mais_frequente": "sertanejo",
+      "percentual_genero_mais_frequente": 43.3761
+    },
+    {
+      "ano": 2015,
+      "grupos": 861,
+      "percentual_total": 4.9945,
+      "artistas": 196,
+      "generos": 16,
+      "genero_mais_frequente": "sertanejo",
+      "percentual_genero_mais_frequente": 44.1347
+    },
+    {
+      "ano": 2016,
+      "grupos": 279,
+      "percentual_total": 1.6184,
+      "artistas": 78,
+      "generos": 9,
+      "genero_mais_frequente": "forro",
+      "percentual_genero_mais_frequente": 64.5161
+    },
+    {
+      "ano": 2017,
+      "grupos": 838,
+      "percentual_total": 4.8611,
+      "artistas": 195,
+      "generos": 15,
+      "genero_mais_frequente": "sertanejo",
+      "percentual_genero_mais_frequente": 56.2053
+    },
+    {
+      "ano": 2018,
+      "grupos": 933,
+      "percentual_total": 5.4121,
+      "artistas": 251,
+      "generos": 13,
+      "genero_mais_frequente": "sertanejo",
+      "percentual_genero_mais_frequente": 44.373
+    },
+    {
+      "ano": 2019,
+      "grupos": 1068,
+      "percentual_total": 6.1953,
+      "artistas": 282,
+      "generos": 12,
+      "genero_mais_frequente": "sertanejo",
+      "percentual_genero_mais_frequente": 40.3558
+    },
+    {
+      "ano": 2020,
+      "grupos": 1009,
+      "percentual_total": 5.853,
+      "artistas": 294,
+      "generos": 13,
+      "genero_mais_frequente": "sertanejo",
+      "percentual_genero_mais_frequente": 36.2735
+    },
+    {
+      "ano": 2021,
+      "grupos": 1172,
+      "percentual_total": 6.7985,
+      "artistas": 307,
+      "generos": 15,
+      "genero_mais_frequente": "sertanejo",
+      "percentual_genero_mais_frequente": 35.7509
+    },
+    {
+      "ano": 2022,
+      "grupos": 1170,
+      "percentual_total": 6.7869,
+      "artistas": 316,
+      "generos": 10,
+      "genero_mais_frequente": "sertanejo",
+      "percentual_genero_mais_frequente": 37.3504
+    },
+    {
+      "ano": 2023,
+      "grupos": 461,
+      "percentual_total": 2.6742,
+      "artistas": 208,
+      "generos": 14,
+      "genero_mais_frequente": "sertanejo",
+      "percentual_genero_mais_frequente": 29.5011
+    }
+  ],
+  "generos_principais": [
+    {
+      "genero": "sertanejo",
+      "grupos": 6721,
+      "percentual_total": 38.9872,
+      "artistas": 216
+    },
+    {
+      "genero": "samba",
+      "grupos": 4457,
+      "percentual_total": 25.8542,
+      "artistas": 236
+    },
+    {
+      "genero": "forro",
+      "grupos": 3027,
+      "percentual_total": 17.559,
+      "artistas": 134
+    },
+    {
+      "genero": "gospel",
+      "grupos": 1162,
+      "percentual_total": 6.7405,
+      "artistas": 130
+    },
+    {
+      "genero": "funk",
+      "grupos": 988,
+      "percentual_total": 5.7312,
+      "artistas": 238
+    },
+    {
+      "genero": "hard-rock",
+      "grupos": 150,
+      "percentual_total": 0.8701,
+      "artistas": 17
+    },
+    {
+      "genero": "afrobeat",
+      "grupos": 139,
+      "percentual_total": 0.8063,
+      "artistas": 10
+    },
+    {
+      "genero": "groove",
+      "grupos": 120,
+      "percentual_total": 0.6961,
+      "artistas": 11
+    },
+    {
+      "genero": "emo",
+      "grupos": 96,
+      "percentual_total": 0.5569,
+      "artistas": 8
+    },
+    {
+      "genero": "punk-rock",
+      "grupos": 59,
+      "percentual_total": 0.3422,
+      "artistas": 20
+    }
+  ],
+  "artistas_principais": [
+    {
+      "artista_ref": "wd:Q3645985",
+      "artista": "Bruno & Marrone",
+      "grupos": 250,
+      "percentual_total": 1.4502,
+      "ano_min": 2000,
+      "ano_max": 2023,
+      "periodos_distintos": 5,
+      "2000-2004": 70,
+      "2005-2009": 37,
+      "2010-2014": 79,
+      "2015-2019": 39,
+      "2020-2023": 25
+    },
+    {
+      "artista_ref": "wd:Q235980",
+      "artista": "Maria Bethânia",
+      "grupos": 241,
+      "percentual_total": 1.398,
+      "ano_min": 2000,
+      "ano_max": 2022,
+      "periodos_distintos": 5,
+      "2000-2004": 35,
+      "2005-2009": 88,
+      "2010-2014": 62,
+      "2015-2019": 44,
+      "2020-2023": 12
+    },
+    {
+      "artista_ref": "wd:Q9674234",
+      "artista": "Calcinha Preta",
+      "grupos": 213,
+      "percentual_total": 1.2356,
+      "ano_min": 2001,
+      "ano_max": 2023,
+      "periodos_distintos": 5,
+      "2000-2004": 37,
+      "2005-2009": 87,
+      "2010-2014": 61,
+      "2015-2019": 14,
+      "2020-2023": 14
+    },
+    {
+      "artista_ref": "wd:Q18379958",
+      "artista": "Wesley Safadão",
+      "grupos": 194,
+      "percentual_total": 1.1254,
+      "ano_min": 2012,
+      "ano_max": 2022,
+      "periodos_distintos": 3,
+      "2000-2004": 0,
+      "2005-2009": 0,
+      "2010-2014": 24,
+      "2015-2019": 98,
+      "2020-2023": 72
+    },
+    {
+      "artista_ref": "wd:Q380821",
+      "artista": "Gusttavo Lima",
+      "grupos": 194,
+      "percentual_total": 1.1254,
+      "ano_min": 2009,
+      "ano_max": 2023,
+      "periodos_distintos": 4,
+      "2000-2004": 0,
+      "2005-2009": 10,
+      "2010-2014": 59,
+      "2015-2019": 71,
+      "2020-2023": 54
+    },
+    {
+      "artista_ref": "wd:Q5216314",
+      "artista": "Daniel",
+      "grupos": 189,
+      "percentual_total": 1.0964,
+      "ano_min": 2000,
+      "ano_max": 2022,
+      "periodos_distintos": 5,
+      "2000-2004": 60,
+      "2005-2009": 50,
+      "2010-2014": 55,
+      "2015-2019": 17,
+      "2020-2023": 7
+    },
+    {
+      "artista_ref": "wd:Q8069993",
+      "artista": "Zezé Di Camargo & Luciano",
+      "grupos": 178,
+      "percentual_total": 1.0325,
+      "ano_min": 2000,
+      "ano_max": 2021,
+      "periodos_distintos": 5,
+      "2000-2004": 99,
+      "2005-2009": 26,
+      "2010-2014": 45,
+      "2015-2019": 7,
+      "2020-2023": 1
+    },
+    {
+      "artista_ref": "wd:Q982314",
+      "artista": "Luiz Gonzaga",
+      "grupos": 160,
+      "percentual_total": 0.9281,
+      "ano_min": 2000,
+      "ano_max": 2022,
+      "periodos_distintos": 5,
+      "2000-2004": 58,
+      "2005-2009": 19,
+      "2010-2014": 63,
+      "2015-2019": 13,
+      "2020-2023": 7
+    },
+    {
+      "artista_ref": "wd:Q1131682",
+      "artista": "Banda Calypso",
+      "grupos": 147,
+      "percentual_total": 0.8527,
+      "ano_min": 2002,
+      "ano_max": 2019,
+      "periodos_distintos": 4,
+      "2000-2004": 39,
+      "2005-2009": 37,
+      "2010-2014": 55,
+      "2015-2019": 16,
+      "2020-2023": 0
+    },
+    {
+      "artista_ref": "wd:Q119015",
+      "artista": "Jorge Ben Jor",
+      "grupos": 143,
+      "percentual_total": 0.8295,
+      "ano_min": 2000,
+      "ano_max": 2021,
+      "periodos_distintos": 5,
+      "2000-2004": 21,
+      "2005-2009": 27,
+      "2010-2014": 62,
+      "2015-2019": 32,
+      "2020-2023": 1
+    },
+    {
+      "artista_ref": "wd:Q10361303",
+      "artista": "Rick & Renner",
+      "grupos": 142,
+      "percentual_total": 0.8237,
+      "ano_min": 2000,
+      "ano_max": 2021,
+      "periodos_distintos": 5,
+      "2000-2004": 63,
+      "2005-2009": 53,
+      "2010-2014": 17,
+      "2015-2019": 3,
+      "2020-2023": 6
+    },
+    {
+      "artista_ref": "wd:Q10308035",
+      "artista": "Jorge & Mateus",
+      "grupos": 137,
+      "percentual_total": 0.7947,
+      "ano_min": 2007,
+      "ano_max": 2022,
+      "periodos_distintos": 4,
+      "2000-2004": 0,
+      "2005-2009": 29,
+      "2010-2014": 43,
+      "2015-2019": 34,
+      "2020-2023": 31
+    },
+    {
+      "artista_ref": "wd:Q353853",
+      "artista": "Luan Santana",
+      "grupos": 136,
+      "percentual_total": 0.7889,
+      "ano_min": 2009,
+      "ano_max": 2023,
+      "periodos_distintos": 4,
+      "2000-2004": 0,
+      "2005-2009": 13,
+      "2010-2014": 51,
+      "2015-2019": 36,
+      "2020-2023": 36
+    },
+    {
+      "artista_ref": "wd:Q505348",
+      "artista": "Chitãozinho & Xororó",
+      "grupos": 131,
+      "percentual_total": 0.7599,
+      "ano_min": 2000,
+      "ano_max": 2021,
+      "periodos_distintos": 5,
+      "2000-2004": 59,
+      "2005-2009": 28,
+      "2010-2014": 22,
+      "2015-2019": 16,
+      "2020-2023": 6
+    },
+    {
+      "artista_ref": "wd:Q18275695",
+      "artista": "Henrique & Juliano",
+      "grupos": 128,
+      "percentual_total": 0.7425,
+      "ano_min": 2012,
+      "ano_max": 2023,
+      "periodos_distintos": 3,
+      "2000-2004": 0,
+      "2005-2009": 0,
+      "2010-2014": 41,
+      "2015-2019": 37,
+      "2020-2023": 50
+    }
+  ],
+  "semantica_ano": "Ano da linha representante no Kaggle. Nao confirma a epoca original da letra.",
+  "correcao_automatica_de_anos": false,
+  "origens": {
+    "base": {
+      "caminho": "C:\\Users\\Concursos Felipe\\Documents\\ChatGPT\\Redes Neurais\\resultados_cruzamento_spotify\\musicas_unicas_por_artista.csv",
+      "bytes": 31787103,
+      "mtime_ns": 1794960600557733600
+    },
+    "musicbrainz_parcial": {
+      "caminho": "C:\\Users\\Concursos Felipe\\Documents\\ChatGPT\\Redes Neurais\\resultados_musicbrainz\\metadados_musicbrainz.csv",
+      "bytes": 26579358,
+      "mtime_ns": 1793880541891031200
+    }
+  },
+  "obtido_em": "2026-11-17T21:55:57-03:00",
+  "graficos_gerados": true,
+  "origens_inalteradas": true
+}

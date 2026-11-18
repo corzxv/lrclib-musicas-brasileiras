@@ -1,0 +1,19 @@
+{
+  "status": "validado",
+  "grupos": 17239,
+  "origens_inalteradas": true,
+  "contagens_reconciliadas": [
+    "ano",
+    "periodo",
+    "genero",
+    "artista",
+    "genero_por_periodo"
+  ],
+  "multi_ano": 985,
+  "cruza_periodos": 701,
+  "sinalizados": 1246,
+  "tabelas_html": 4,
+  "graficos_html_autossuficientes": 4,
+  "comparacoes_musicbrainz": 177,
+  "metodo": "Recalculo independente com pandas e validacao das imagens incorporadas no HTML."
+}
