@@ -102,3 +102,9 @@ Os 17.239 grupos foram divididos em treino, validação e teste para prever o
 período informado no Kaggle pela letra. Cada artista e cada texto normalizado
 idêntico ficam em um único conjunto. Veja [PREPARAR_TREINO.md](PREPARAR_TREINO.md)
 para as contagens e os comandos.
+
+## Primeiro modelo
+
+O piloto compara a faixa mais frequente, uma regressão logística e uma rede MLP.
+As entradas usam apenas a letra para prever o período cadastrado no Kaggle.
+Veja [os resultados e o comando de reprodução](docs/treino/PILOTO.md).
