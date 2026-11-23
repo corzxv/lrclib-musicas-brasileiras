@@ -1,0 +1,142 @@
+{
+  "status": "concluido",
+  "semente": 20261123,
+  "origens": {
+    "base": {
+      "caminho": "resultados_cruzamento_spotify/musicas_unicas_por_artista.jsonl.gz",
+      "bytes": 10539707,
+      "mtime_ns": 1794960600556344300
+    },
+    "auditoria": {
+      "caminho": "resultados_auditoria/conferencia_anos.csv",
+      "bytes": 4268712,
+      "mtime_ns": 1794963357649559300
+    }
+  },
+  "alvo": "Período do ano da versão representante informado no Kaggle",
+  "proporcoes_alvo": {
+    "treino": 0.8,
+    "validacao": 0.1,
+    "teste": 0.1
+  },
+  "registros": 17239,
+  "blocos_artista_texto": 1019,
+  "maior_bloco": 512,
+  "sobreposicao_artista_ou_texto": false,
+  "conjuntos": {
+    "treino": {
+      "registros": 13792,
+      "artistas": 837,
+      "percentual_base": 80.0,
+      "por_periodo": {
+        "2000-2004": 2737,
+        "2005-2009": 2170,
+        "2010-2014": 2652,
+        "2015-2019": 3183,
+        "2020-2023": 3050
+      },
+      "por_genero": {
+        "sertanejo": 5667,
+        "samba": 3173,
+        "forro": 2649,
+        "gospel": 840,
+        "funk": 810,
+        "emo": 94,
+        "groove": 90,
+        "afrobeat": 83,
+        "hard-rock": 76,
+        "jazz": 47,
+        "punk-rock": 45,
+        "guitar": 41,
+        "psych-rock": 20,
+        "folk": 19,
+        "piano": 19,
+        "classical": 18,
+        "ska": 17,
+        "club": 16,
+        "hip-hop": 10,
+        "alt-rock": 8,
+        "soul": 8,
+        "trance": 7,
+        "black-metal": 6,
+        "drum-and-bass": 5,
+        "dub": 4,
+        "rock": 4,
+        "indie-pop": 3,
+        "goth": 3,
+        "electronic": 2,
+        "grindcore": 2,
+        "pop": 2,
+        "heavy-metal": 2,
+        "punk": 1,
+        "electro": 1
+      },
+      "sinalizados_auditoria": 998,
+      "anos_cruzam_periodos": 536
+    },
+    "validacao": {
+      "registros": 1724,
+      "artistas": 105,
+      "percentual_base": 10.0,
+      "por_periodo": {
+        "2000-2004": 342,
+        "2005-2009": 271,
+        "2010-2014": 332,
+        "2015-2019": 398,
+        "2020-2023": 381
+      },
+      "por_genero": {
+        "samba": 614,
+        "sertanejo": 598,
+        "gospel": 175,
+        "forro": 168,
+        "funk": 113,
+        "groove": 30,
+        "jazz": 10,
+        "alt-rock": 8,
+        "rock": 1,
+        "punk": 1,
+        "punk-rock": 1,
+        "death-metal": 1,
+        "folk": 1,
+        "emo": 1,
+        "heavy-metal": 1,
+        "psych-rock": 1
+      },
+      "sinalizados_auditoria": 135,
+      "anos_cruzam_periodos": 99
+    },
+    "teste": {
+      "registros": 1723,
+      "artistas": 103,
+      "percentual_base": 9.99,
+      "por_periodo": {
+        "2000-2004": 342,
+        "2005-2009": 271,
+        "2010-2014": 331,
+        "2015-2019": 398,
+        "2020-2023": 381
+      },
+      "por_genero": {
+        "samba": 670,
+        "sertanejo": 456,
+        "forro": 210,
+        "gospel": 147,
+        "hard-rock": 74,
+        "funk": 65,
+        "afrobeat": 56,
+        "alt-rock": 13,
+        "punk-rock": 13,
+        "guitar": 7,
+        "folk": 5,
+        "rock": 2,
+        "jazz": 2,
+        "emo": 1,
+        "soul": 1,
+        "ska": 1
+      },
+      "sinalizados_auditoria": 113,
+      "anos_cruzam_periodos": 66
+    }
+  }
+}

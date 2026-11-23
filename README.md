@@ -95,3 +95,10 @@ Kaggle e podem refletir relançamentos de letras antigas.
 
 Veja [AUDITAR_BASE.md](AUDITAR_BASE.md) para consultar o relatório, gráficos e
 casos sinalizados. Não há treinamento de rede nesta etapa.
+
+## Preparação para o treino
+
+Os 17.239 grupos foram divididos em treino, validação e teste para prever o
+período informado no Kaggle pela letra. Cada artista e cada texto normalizado
+idêntico ficam em um único conjunto. Veja [PREPARAR_TREINO.md](PREPARAR_TREINO.md)
+para as contagens e os comandos.
