@@ -1,0 +1,28 @@
+{
+  "metadados": {
+    "caminho": "resultados_musicbrainz/metadados_musicbrainz.csv",
+    "bytes": 26579358,
+    "mtime_ns": 1793880541891031200,
+    "versao": 1
+  },
+  "semente": 19702026,
+  "por_decada": 3,
+  "gravacoes": 18,
+  "artistas": 4,
+  "solicitacoes": 25,
+  "cache": 0,
+  "por_status": {
+    "sem_obra_vinculada": 16,
+    "obra_sem_credito_escrita_datado": 2
+  },
+  "por_decada_lancamento": {
+    "1970": 3,
+    "1980": 3,
+    "1990": 3,
+    "2000": 3,
+    "2010": 3,
+    "2020": 3
+  },
+  "escopo": "Amostra de gravações do piloto anterior, estratificada pelo lançamento conhecido.",
+  "regra": "Datas em créditos são evidências para revisão. Nenhum ano de composição é atribuído automaticamente."
+}

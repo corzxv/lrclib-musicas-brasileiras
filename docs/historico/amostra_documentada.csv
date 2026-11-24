@@ -1,0 +1,5 @@
+musica_id_lrclib;track_id_lrclib;titulo;artista_canonico;ano_composicao_documentado;fonte_data;criterio_fonte;status_vinculo
+2fd013a2befe0d23f12fbee1726d7008;17596359;Apesar de Você;Chico Buarque;1970;https://chicobuarque.com.br/obra/album/9;O site oficial informa o ano da composição e distingue as gravações de 1970 e 1978.;candidato_por_titulo_e_artista
+35d01423867dab88b6d08d1d5c7fa2bf;27470125;Águas de março;Antônio Carlos Jobim;1972;https://jobim.org/jobim/handle/2010/11003?show=full;O acervo informa 1972 em dc.date.composition e credita Jobim como letrista.;candidato_por_titulo_e_artista
+cbe009b68e08cf6faba84e25457fc50b;16170667;O que será (À flor da pele);Chico Buarque;1976;https://www.chicobuarque.com.br/obra/cancao/154;A ficha da variante À flor da pele situa a composição em 1976 para o filme Dona Flor e seus dois maridos.;candidato_por_titulo_variante_e_artista
+3645c501b52eeff7b3fcd11abf353792;10095507;Mar e lua;Chico Buarque;1980;https://chicobuarque.com.br/obra/cancoes;O catálogo oficial de obras lista a canção em 1980 para a peça Geni e a gravação no álbum Vida é do mesmo ano.;candidato_por_titulo_e_artista

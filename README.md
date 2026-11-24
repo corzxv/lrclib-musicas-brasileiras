@@ -115,3 +115,6 @@ O [notebook](Evolucao_das_letras_Colab.ipynb) mostra a distribuição de perfis
 de vocabulário ao longo dos anos, dentro de sertanejo, samba e forró. Também
 inclui o treino da rede MLP do piloto como opção. Veja [o relatório e as
 instruções de execução](docs/contexto/RELATORIO.md).
+
+O [recorte histórico de 1970 a 2026](docs/historico/ESTUDO_1970_2026.md) registra
+a disponibilidade de datas de composição, fontes e exemplos vinculáveis ao LRCLIB.
