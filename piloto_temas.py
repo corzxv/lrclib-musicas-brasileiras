@@ -85,6 +85,18 @@ def carregar_pacote(caminho_zip, caminho_rotulos):
     return amostra, sugestoes, assistidos, atuais
 
 
+def carregar_rotulos_assistente(arquivo, amostra):
+    with ZipFile(arquivo) as pacote:
+        if "rotulos_assistente.json" not in pacote.namelist():
+            return {}
+        dados = json.loads(pacote.read("rotulos_assistente.json"))
+    ids = {r["id"] for r in amostra}
+    for ident, valores in dados.items():
+        if ident not in ids or len(valores) != len(TEMAS) or any(type(v) is not int or v not in (0, 1) for v in valores):
+            raise ValueError(f"Rótulo do assistente inválido: {ident}")
+    return dados
+
+
 def anotar(amostra, caminho, limite=10, perguntar=input, mostrar=print, sugestoes=None):
     dados = ler_rotulos(caminho, amostra)
     sugestoes = sugestoes or {}
@@ -123,7 +135,7 @@ def anotar(amostra, caminho, limite=10, perguntar=input, mostrar=print, sugestoe
     return len(dados)
 
 
-def avaliar(amostra, rotulos, assistidos=()):
+def avaliar(amostra, rotulos, assistidos=(), *, modo="independente"):
     import numpy as np
     from sklearn.dummy import DummyClassifier
     from sklearn.feature_extraction.text import TfidfVectorizer
@@ -139,13 +151,16 @@ def avaliar(amostra, rotulos, assistidos=()):
         raise ValueError("Para um primeiro teste, rotule pelo menos 120 letras de 12 artistas. Busque diversos temas.")
     y = np.array([rotulos[r["id"]] for r in revisadas], dtype=int)
     texto = [r["letra"] for r in revisadas]
-    # Somente respostas sem sugestões prévias entram no teste.
+    if modo not in ("independente", "exploratorio"):
+        raise ValueError("Modo de avaliação inválido.")
+    # No teste independente entram somente respostas humanas sem sugestões prévias.
     cega = [i for i, r in enumerate(revisadas) if r["id"] not in assistidos]
-    if len(cega) < 24 or len({artistas[i] for i in cega}) < 8:
+    if modo == "independente" and (len(cega) < 24 or len({artistas[i] for i in cega}) < 8):
         raise ValueError("Para avaliar, inclua pelo menos 24 anotações sem sugestões, de 8 artistas.")
-    _, teste_cega = next(GroupShuffleSplit(test_size=.25, n_splits=1, random_state=SEMENTE)
-                        .split(cega, groups=[artistas[i] for i in cega]))
-    teste = [cega[i] for i in teste_cega]
+    elegiveis = cega if modo == "independente" else list(range(len(revisadas)))
+    _, teste_local = next(GroupShuffleSplit(test_size=.25, n_splits=1, random_state=SEMENTE)
+                          .split(elegiveis, groups=[artistas[i] for i in elegiveis]))
+    teste = [elegiveis[i] for i in teste_local]
     artistas_teste = {artistas[i] for i in teste}
     treino = [i for i, artista in enumerate(artistas) if artista not in artistas_teste]
     assert not {artistas[i] for i in treino} & {artistas[i] for i in teste}
@@ -166,7 +181,7 @@ def avaliar(amostra, rotulos, assistidos=()):
                 continue
             modelo = {
                 "maioria": DummyClassifier(strategy="most_frequent"),
-                "linear": LogisticRegression(class_weight="balanced", max_iter=500),
+                "linear": LogisticRegression(max_iter=500),
                 "rede": MLPClassifier(hidden_layer_sizes=(24,), alpha=.1, solver="lbfgs",
                                       max_iter=250, random_state=SEMENTE),
             }
@@ -179,7 +194,9 @@ def avaliar(amostra, rotulos, assistidos=()):
     return {
         "revisadas": len(revisadas), "treino": len(treino), "teste": len(teste),
         "artistas_treino": len({artistas[i] for i in treino}), "artistas_teste": len({artistas[i] for i in teste}),
-        "revisadas_sem_sugestao": len(cega), "semente": SEMENTE, "resultados": resultados,
+        "modo": modo, "revisadas_sem_sugestao": len(cega),
+        "referencias_assistidas_no_teste": sum(revisadas[i]["id"] in assistidos for i in teste),
+        "semente": SEMENTE, "resultados": resultados,
     }
 # FIM DO CÓDIGO DO NOTEBOOK
 
@@ -270,22 +287,25 @@ def gerar_notebook(destino):
 
         O modelo recebe a letra e reconhece até seis temas que podem coexistir. A amostra contém 360 letras, com 15 por combinação de gênero e década, de 1970 a 2026. É uma amostra de trabalho para avaliar os rótulos e o modelo. As datas são de lançamento ou de catálogo.
 
-        Abra o notebook no Colab em CPU. Execute as duas primeiras células de código e envie o ZIP de entrada ou o pacote de revisão. O pacote de revisão já traz o progresso anterior. Repita a célula de anotação para avançar.
+        Abra o notebook no Colab em CPU. Para rodar o piloto já rotulado, execute as duas primeiras células de código, envie `pacote_treino_colab.zip` e execute a última célula. A célula de anotação é opcional nesse fluxo. Para trabalhar com a amostra sem os novos rótulos, envie o ZIP de amostra ou de revisão.
     """)
     celula("code", codigo)
     celula("code", """
-        AMOSTRA = Path("pacote_revisao_colab.zip")
+        AMOSTRA = Path("pacote_treino_colab.zip")
         ROTULOS = Path("rotulos_piloto.csv")
-        if not AMOSTRA.is_file() and Path("amostra_temas_colab.zip").is_file():
-            AMOSTRA = Path("amostra_temas_colab.zip")
+        for nome in ("pacote_revisao_colab.zip", "amostra_temas_colab.zip"):
+            if not AMOSTRA.is_file() and Path(nome).is_file():
+                AMOSTRA = Path(nome)
         if not AMOSTRA.is_file():
             from google.colab import files
             enviados = files.upload()
             if len(enviados) != 1:
-                raise ValueError("Envie um ZIP de amostra ou de revisão.")
+                raise ValueError("Envie apenas um ZIP de treino, revisão ou amostra.")
             AMOSTRA.write_bytes(next(iter(enviados.values())))
         amostra, sugestoes, assistidos, rotulos = carregar_pacote(AMOSTRA, ROTULOS)
-        print(f"{len(amostra)} letras. {len(rotulos)} revisadas. {len(sugestoes.keys() - rotulos.keys())} sugestões por revisar.")
+        rotulos_assistente = carregar_rotulos_assistente(AMOSTRA, amostra)
+        print(f"{len(amostra)} letras na amostra, {len(rotulos)} respostas humanas e "
+              f"{len(rotulos_assistente.keys() - rotulos.keys())} classificações preliminares do assistente.")
     """)
     celula("markdown", """
         ## Anotar letras
@@ -328,16 +348,22 @@ def gerar_notebook(destino):
 
         A referência escolhe a resposta mais comum para cada tema. Comparamos com regressão logística e uma rede pequena (MLP), usando só o texto. Os artistas do teste ficam fora do treino. O notebook reporta precisão, revocação e F1 por tema, além da quantidade de exemplos positivos e negativos. Um tema com suporte muito pequeno fica aguardando novos rótulos.
 
-        A seção pede 120 revisões de 12 artistas, incluindo 24 letras de ao menos 8 artistas anotadas sem sugestões. Somente respostas sem sugestões vindas de artistas reservados são usadas para avaliar. A análise histórica requer uma avaliação adequada por tema, gênero e período.
+        A seção pede 120 letras rotuladas de 12 artistas. No modo exploratório, a rede aprende com o conjunto de rótulos disponíveis e a nota mede concordância com essas referências, que incluem o assistente. As respostas humanas prevalecem nos IDs compartilhados. Para uma avaliação independente, selecione o modo independente. Nesse caso, o teste aceita apenas respostas sem sugestões e a seção pede pelo menos 24 dessas respostas, de 8 artistas.
     """)
     celula("code", """
-        rotulos = ler_rotulos(ROTULOS, amostra)
+        MODO = "exploratorio" if rotulos_assistente else "independente"
+        humanos = ler_rotulos(ROTULOS, amostra)
+        rotulos = {**rotulos_assistente, **humanos}
+        assistidos_treino = assistidos | (rotulos_assistente.keys() - humanos.keys())
         if len(rotulos) < 120 or len({r["artista_ref"] for r in amostra if r["id"] in rotulos}) < 12:
             print(f"{len(rotulos)} revisadas. Para o teste inicial, alcance 120 letras de pelo menos 12 artistas.")
-        elif sum(ident not in assistidos for ident in rotulos) < 24 or len({r["artista_ref"] for r in amostra if r["id"] in rotulos and r["id"] not in assistidos}) < 8:
+        elif MODO == "independente" and (sum(ident not in assistidos_treino for ident in rotulos) < 24 or len({r["artista_ref"] for r in amostra if r["id"] in rotulos and r["id"] not in assistidos_treino}) < 8):
             print("Ainda faltam anotações sem sugestões para o teste. Alcance 24 letras sem sugestões, de 8 artistas.")
         else:
-            relatorio = avaliar(amostra, rotulos, assistidos)
+            relatorio = avaliar(amostra, rotulos, assistidos_treino, modo=MODO)
+            relatorio["rotulos_humanos"] = len(humanos)
+            relatorio["rotulos_assistente"] = len(rotulos_assistente.keys() - humanos.keys())
+            relatorio["positivos_total"] = dict(zip(TEMAS, map(sum, zip(*rotulos.values()))))
             Path("metricas_piloto_temas.json").write_text(
                 json.dumps(relatorio, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8"
             )

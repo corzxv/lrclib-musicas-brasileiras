@@ -1,5 +1,13 @@
 # Primeiro piloto de temas no Colab
 
+Para rodar com as classificações preliminares já prontas, abra
+`resultados_piloto_temas/Treino_de_Temas_Colab.ipynb`, execute as duas primeiras
+células de código e envie `resultados_piloto_temas/pacote_treino_colab.zip`.
+Execute a última célula para treinar. O pacote preserva 35 respostas humanas e
+inclui 325 rótulos do assistente. Se você corrigir alguma letra depois, a
+resposta humana tem prioridade. O modo exploratório mede concordância com os
+rótulos disponíveis em artistas reservados.
+
 1. Abra `Piloto_de_Temas_Colab.ipynb` no Google Colab e use o ambiente padrão de CPU.
 2. Execute as duas células de código iniciais e envie `amostra_temas_colab.zip` quando solicitado. O ZIP está em `resultados_piloto_temas` e contém as letras da amostra.
 3. Execute a célula **Anotar letras**. Comece com dez. Digite os números dos temas aplicáveis, separados por espaço. Por exemplo, `1 3` marca romance e flerte ou intimidade. Digite `0` quando nenhum tema se aplicar, `?` para pular ou `s` para encerrar a rodada.
@@ -18,7 +26,15 @@ O piloto pergunta quais temas estão presentes em cada letra. Uma letra pode rec
 
 A amostra de trabalho contém 360 letras de 150 artistas, de 1970 a 2026, com MPB, samba, sertanejo e rock. Cada texto normalizado aparece uma vez. A seleção busca diversificar os artistas dentro de cada faixa e gênero. Ano e gênero guardam os indicadores de origem do catálogo. Essa amostra balanceada serve para revisar e treinar as categorias. Para estimar frequência histórica, será necessário aplicar o modelo avaliado a um recorte apropriado do corpus.
 
-A rede MLP é comparada com uma regressão logística e uma referência de classe mais frequente. A entrada é só a letra. Os artistas de teste ficam separados dos de treino e o vocabulário é aprendido no treino. O relatório mostra precisão, revocação, F1 e quantidade de positivos e negativos por tema. Temas com menos de três exemplos de um dos lados em treino ou teste ficam marcados como insuficientes. Os resultados desta divisão inicial são exploratórios.
+A rede MLP é comparada com uma regressão logística e uma referência de classe mais frequente. A entrada é só a letra. Os dois modelos aprendem com a frequência original das classes no treino. Os artistas de teste ficam separados dos de treino e o vocabulário é aprendido no treino. O relatório mostra precisão, revocação, F1 e quantidade de positivos e negativos por tema. Temas com menos de três exemplos de um dos lados em treino ou teste ficam marcados como insuficientes. Os resultados desta divisão inicial são exploratórios.
+
+O [resultado exploratório](docs/treino/piloto_temas_exploratorio.json)
+se baseia nas 360 letras. A divisão reuniu 259 letras de 112 artistas no treino e
+101 de 38 artistas no teste. O assistente participou da rotulagem das 101 letras
+de teste. A MLP obteve F1 de 0,68 para romance, 0,54 para desilusão e 0,15 para
+flerte ou intimidade. O F1 ficou em zero para vida rural, festa ou bebida e
+protesto. O estudo de frequência por período depende de avaliação em rótulos
+humanos independentes e de uma análise do desempenho por tema e recorte.
 
 Mantenha privado o ZIP com as letras. O notebook pode ser compartilhado sem os dados e sem as saídas da célula que mostra as letras. Guarde o mesmo ZIP enquanto estiver anotando, para que os IDs coincidam entre sessões.
 
