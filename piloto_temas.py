@@ -4,6 +4,7 @@
 from collections import Counter, defaultdict
 import csv
 import hashlib
+from io import StringIO
 import json
 from pathlib import Path
 from zipfile import ZipFile
@@ -33,20 +34,24 @@ def ler_amostra(arquivo):
 def ler_rotulos(caminho, amostra):
     if not caminho.exists():
         return {}
+    with caminho.open(encoding="utf-8-sig", newline="") as arquivo:
+        return ler_rotulos_csv(arquivo, amostra)
+
+
+def ler_rotulos_csv(arquivo, amostra):
     ids = {r["id"] for r in amostra}
     dados = {}
-    with caminho.open(encoding="utf-8-sig", newline="") as arquivo:
-        linhas = csv.DictReader(arquivo, delimiter=";")
-        if linhas.fieldnames != ["id", *TEMAS]:
-            raise ValueError("Use o CSV de anotações gerado pelo notebook.")
-        for linha in linhas:
-            ident = linha["id"]
-            if ident not in ids or ident in dados:
-                raise ValueError(f"ID inválido ou repetido no CSV: {ident}")
-            valores = [linha[t] for t in TEMAS]
-            if any(v not in ("0", "1") for v in valores):
-                raise ValueError(f"Os rótulos devem ser 0 ou 1 para todos os temas. ID: {ident}")
-            dados[ident] = [int(v) for v in valores]
+    linhas = csv.DictReader(arquivo, delimiter=";")
+    if linhas.fieldnames != ["id", *TEMAS]:
+        raise ValueError("Use o CSV de anotações gerado pelo notebook.")
+    for linha in linhas:
+        ident = linha["id"]
+        if ident not in ids or ident in dados:
+            raise ValueError(f"ID inválido ou repetido no CSV: {ident}")
+        valores = [linha[t] for t in TEMAS]
+        if any(v not in ("0", "1") for v in valores):
+            raise ValueError(f"Os rótulos devem ser 0 ou 1 para todos os temas. ID: {ident}")
+        dados[ident] = [int(v) for v in valores]
     return dados
 
 
@@ -59,8 +64,30 @@ def salvar_rotulos(caminho, dados):
     temp.replace(caminho)
 
 
-def anotar(amostra, caminho, limite=10, perguntar=input, mostrar=print):
+def carregar_pacote(caminho_zip, caminho_rotulos):
+    amostra = ler_amostra(caminho_zip)
+    atuais = ler_rotulos(caminho_rotulos, amostra)
+    sugestoes, assistidos = {}, set()
+    with ZipFile(caminho_zip) as pacote:
+        if "revisao.json" in pacote.namelist():
+            revisao = json.loads(pacote.read("revisao.json"))
+            sugestoes = revisao["sugestoes"]
+            assistidos = set(revisao["assistidos"]) | set(sugestoes)
+            ids = {r["id"] for r in amostra}
+            if not assistidos <= ids:
+                raise ValueError("O lote de sugestões está ligado a outra amostra.")
+        if "rotulos_piloto.csv" in pacote.namelist():
+            texto = pacote.read("rotulos_piloto.csv").decode("utf-8-sig")
+            originais = ler_rotulos_csv(StringIO(texto, newline=""), amostra)
+            # Rótulos já editados nesta sessão prevalecem sobre a cópia no ZIP.
+            atuais = {**originais, **atuais}
+            salvar_rotulos(caminho_rotulos, atuais)
+    return amostra, sugestoes, assistidos, atuais
+
+
+def anotar(amostra, caminho, limite=10, perguntar=input, mostrar=print, sugestoes=None):
     dados = ler_rotulos(caminho, amostra)
+    sugestoes = sugestoes or {}
     temas = list(TEMAS)
     lidas = 0
     for r in amostra:
@@ -73,8 +100,16 @@ def anotar(amostra, caminho, limite=10, perguntar=input, mostrar=print):
         mostrar(r["letra"])
         for i, tema in enumerate(temas, 1):
             mostrar(f"{i}. {tema} | {TEMAS[tema]}")
+        sugestao = sugestoes.get(r["id"])
+        if sugestao is not None:
+            nomes = [temas[i-1] for i in sugestao["temas"]]
+            mostrar(f"Sugestão: {', '.join(nomes) or 'nenhum dos seis temas'}.")
+            mostrar(sugestao["motivo"])
         while True:
-            resposta = perguntar("Temas (ex. 1 3), 0 = nenhum, ? = pular, s = sair: ").strip().lower()
+            opcoes_prompt = "Enter = aceitar, " if sugestao is not None else ""
+            resposta = perguntar(f"{opcoes_prompt}números = corrigir, 0 = nenhum, ? = pular, s = sair: ").strip().lower()
+            if resposta == "" and sugestao is not None:
+                resposta = " ".join(map(str, sugestao["temas"])) or "0"
             if resposta == "s":
                 return len(dados)
             if resposta == "?":
@@ -88,7 +123,7 @@ def anotar(amostra, caminho, limite=10, perguntar=input, mostrar=print):
     return len(dados)
 
 
-def avaliar(amostra, rotulos):
+def avaliar(amostra, rotulos, assistidos=()):
     import numpy as np
     from sklearn.dummy import DummyClassifier
     from sklearn.feature_extraction.text import TfidfVectorizer
@@ -104,9 +139,15 @@ def avaliar(amostra, rotulos):
         raise ValueError("Para um primeiro teste, rotule pelo menos 120 letras de 12 artistas. Busque diversos temas.")
     y = np.array([rotulos[r["id"]] for r in revisadas], dtype=int)
     texto = [r["letra"] for r in revisadas]
-    # Divisão única e fixa, sem escolher o teste com base no desempenho.
-    treino, teste = next(GroupShuffleSplit(test_size=.25, n_splits=1, random_state=SEMENTE)
-                         .split(texto, groups=artistas))
+    # Somente respostas sem sugestões prévias entram no teste.
+    cega = [i for i, r in enumerate(revisadas) if r["id"] not in assistidos]
+    if len(cega) < 24 or len({artistas[i] for i in cega}) < 8:
+        raise ValueError("Para avaliar, inclua pelo menos 24 anotações sem sugestões, de 8 artistas.")
+    _, teste_cega = next(GroupShuffleSplit(test_size=.25, n_splits=1, random_state=SEMENTE)
+                        .split(cega, groups=[artistas[i] for i in cega]))
+    teste = [cega[i] for i in teste_cega]
+    artistas_teste = {artistas[i] for i in teste}
+    treino = [i for i, artista in enumerate(artistas) if artista not in artistas_teste]
     assert not {artistas[i] for i in treino} & {artistas[i] for i in teste}
     resultados = []
     with threadpool_limits(limits=2):
@@ -138,7 +179,7 @@ def avaliar(amostra, rotulos):
     return {
         "revisadas": len(revisadas), "treino": len(treino), "teste": len(teste),
         "artistas_treino": len({artistas[i] for i in treino}), "artistas_teste": len({artistas[i] for i in teste}),
-        "semente": SEMENTE, "resultados": resultados,
+        "revisadas_sem_sugestao": len(cega), "semente": SEMENTE, "resultados": resultados,
     }
 # FIM DO CÓDIGO DO NOTEBOOK
 
@@ -229,31 +270,33 @@ def gerar_notebook(destino):
 
         O modelo recebe a letra e reconhece até seis temas que podem coexistir. A amostra contém 360 letras, com 15 por combinação de gênero e década, de 1970 a 2026. É uma amostra de trabalho para avaliar os rótulos e o modelo. As datas são de lançamento ou de catálogo.
 
-        Abra o notebook no Colab em CPU. Execute a seção de preparação e envie o ZIP de entrada. Repita a célula de anotação para avançar. A última seção fica disponível assim que houver exemplos revisados suficientes.
+        Abra o notebook no Colab em CPU. Execute as duas primeiras células de código e envie o ZIP de entrada ou o pacote de revisão. O pacote de revisão já traz o progresso anterior. Repita a célula de anotação para avançar.
     """)
     celula("code", codigo)
     celula("code", """
-        AMOSTRA = Path("amostra_temas_colab.zip")
+        AMOSTRA = Path("pacote_revisao_colab.zip")
         ROTULOS = Path("rotulos_piloto.csv")
+        if not AMOSTRA.is_file() and Path("amostra_temas_colab.zip").is_file():
+            AMOSTRA = Path("amostra_temas_colab.zip")
         if not AMOSTRA.is_file():
             from google.colab import files
             enviados = files.upload()
-            if AMOSTRA.name not in enviados:
-                raise FileNotFoundError(f"Envie o arquivo {AMOSTRA.name}.")
-            AMOSTRA.write_bytes(enviados[AMOSTRA.name])
-        amostra = ler_amostra(AMOSTRA)
-        print(f"{len(amostra)} letras. {len(ler_rotulos(ROTULOS, amostra))} já revisadas.")
+            if len(enviados) != 1:
+                raise ValueError("Envie um ZIP de amostra ou de revisão.")
+            AMOSTRA.write_bytes(next(iter(enviados.values())))
+        amostra, sugestoes, assistidos, rotulos = carregar_pacote(AMOSTRA, ROTULOS)
+        print(f"{len(amostra)} letras. {len(rotulos)} revisadas. {len(sugestoes.keys() - rotulos.keys())} sugestões por revisar.")
     """)
     celula("markdown", """
         ## Anotar letras
 
-        Leia a letra inteira e marque os assuntos relevantes para ela. Use, por exemplo, os números 1 e 3 se dois temas se aplicarem. Use 0 se nenhum aparecer de modo relevante. Digite ? para deixar um caso em aberto nesta rodada, ou s para encerrar. A letra aparece sem título, artista, gênero e ano para reduzir a influência desses metadados na decisão.
+        Leia a letra inteira e confirme os assuntos relevantes. Quando houver uma sugestão, pressione **Enter** para aceitar ou digite os números corretos, separados por espaço. Use 0 se nenhum tema aparecer de modo relevante. Digite ? para pular ou s para encerrar. A letra aparece sem título, artista, gênero e ano.
 
         Faça primeiro uma rodada de 10. Cada resposta é salva no CSV na sessão. Baixe o CSV ao terminar, pois o ambiente do Colab é temporário.
     """)
     celula("code", """
         NESTA_RODADA = 10
-        print(f"Revisadas no total: {anotar(amostra, ROTULOS, NESTA_RODADA)}/{len(amostra)}")
+        print(f"Revisadas no total: {anotar(amostra, ROTULOS, NESTA_RODADA, sugestoes=sugestoes)}/{len(amostra)}")
     """)
     celula("code", """
         def baixar_rotulos():
@@ -285,14 +328,16 @@ def gerar_notebook(destino):
 
         A referência escolhe a resposta mais comum para cada tema. Comparamos com regressão logística e uma rede pequena (MLP), usando só o texto. Os artistas do teste ficam fora do treino. O notebook reporta precisão, revocação e F1 por tema, além da quantidade de exemplos positivos e negativos. Um tema com suporte muito pequeno fica aguardando novos rótulos.
 
-        Com 120 revisões e 12 artistas, esta seção permite iniciar um diagnóstico. A meta de 360 permite distribuir a revisão pelos gêneros e décadas. Nessa fase, os resultados ajudam a melhorar os rótulos e a medir o classificador. A análise histórica requer uma avaliação adequada por tema, gênero e período.
+        A seção pede 120 revisões de 12 artistas, incluindo 24 letras de ao menos 8 artistas anotadas sem sugestões. Somente respostas sem sugestões vindas de artistas reservados são usadas para avaliar. A análise histórica requer uma avaliação adequada por tema, gênero e período.
     """)
     celula("code", """
         rotulos = ler_rotulos(ROTULOS, amostra)
         if len(rotulos) < 120 or len({r["artista_ref"] for r in amostra if r["id"] in rotulos}) < 12:
             print(f"{len(rotulos)} revisadas. Para o teste inicial, alcance 120 letras de pelo menos 12 artistas.")
+        elif sum(ident not in assistidos for ident in rotulos) < 24 or len({r["artista_ref"] for r in amostra if r["id"] in rotulos and r["id"] not in assistidos}) < 8:
+            print("Ainda faltam anotações sem sugestões para o teste. Alcance 24 letras sem sugestões, de 8 artistas.")
         else:
-            relatorio = avaliar(amostra, rotulos)
+            relatorio = avaliar(amostra, rotulos, assistidos)
             Path("metricas_piloto_temas.json").write_text(
                 json.dumps(relatorio, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8"
             )

@@ -4,7 +4,15 @@
 2. Execute as duas células de código iniciais e envie `amostra_temas_colab.zip` quando solicitado. O ZIP está em `resultados_piloto_temas` e contém as letras da amostra.
 3. Execute a célula **Anotar letras**. Comece com dez. Digite os números dos temas aplicáveis, separados por espaço. Por exemplo, `1 3` marca romance e flerte ou intimidade. Digite `0` quando nenhum tema se aplicar, `?` para pular ou `s` para encerrar a rodada.
 4. Para guardar o progresso, remova o `#` de `baixar_rotulos()` e rode essa célula. Em outra sessão, envie o mesmo ZIP, carregue a amostra e use `restaurar_rotulos()` com o CSV salvo. Use apenas a linha da ação desejada.
-5. A partir de 120 letras anotadas de pelo menos 12 artistas, a célula final tenta avaliar os temas com exemplos suficientes. A meta de 360 serve para cobrir as seis faixas, com 15 letras por gênero e período. Baixe `metricas_piloto_temas.json` pelo painel de arquivos para guardar os resultados.
+5. A célula final pede 120 letras anotadas de pelo menos 12 artistas, incluindo 24 anotações sem sugestões, de pelo menos 8 artistas. A meta de 360 cobre as seis faixas, com 15 letras por gênero e período. Baixe `metricas_piloto_temas.json` pelo painel de arquivos para guardar os resultados.
+
+Se tiver recebido um `pacote_revisao_colab.zip`, envie esse ZIP na etapa 2. Ele
+carrega a amostra, o progresso anterior e o lote de sugestões. Pressione Enter
+para aceitar a sugestão ou digite os temas corretos. Digite `0` se nenhum dos
+seis temas se aplicar. Só depois de confirmar ou corrigir uma resposta ela
+entra no CSV. Para retomar em outra sessão, use novamente o pacote de revisão
+e restaure o CSV mais recente. Assim o notebook identifica as anotações que
+receberam sugestões e reserva para o teste as respostas independentes.
 
 O piloto pergunta quais temas estão presentes em cada letra. Uma letra pode receber vários rótulos ou nenhum. Os seis temas iniciais são romance, desilusão, flerte ou intimidade, vida rural, festa ou bebida e protesto. As descrições aparecem junto da anotação. Ano, artista e gênero ficam ocultos durante a revisão.
 
