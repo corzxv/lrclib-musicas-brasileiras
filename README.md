@@ -121,3 +121,6 @@ a disponibilidade de datas de composição, fontes e exemplos vinculáveis ao LR
 
 A [base brasileira consolidada](BASE_METADADOS.md) reúne todos os 137.332 grupos
 com os anos e as listas de gêneros encontrados até agora, com a fonte de cada campo.
+
+O [piloto de classificação de temas no Colab](PILOTO_TEMAS_COLAB.md) prepara
+uma amostra de 360 letras e o fluxo de anotação e avaliação por tema.
