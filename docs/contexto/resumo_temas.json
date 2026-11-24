@@ -1,0 +1,201 @@
+{
+  "registros": 17239,
+  "ajuste": {
+    "ajuste": 13792,
+    "termos": 10000,
+    "iteracoes_nmf": 221,
+    "limite_iteracoes_nmf": 400,
+    "sem_peso": 0
+  },
+  "temas": [
+    {
+      "tema": "T01",
+      "termos": [
+        "amar",
+        "viver",
+        "sei",
+        "assim",
+        "paixão",
+        "preciso",
+        "sempre",
+        "olhar",
+        "faz",
+        "posso"
+      ]
+    },
+    {
+      "tema": "T02",
+      "termos": [
+        "gente",
+        "cê",
+        "cama",
+        "boca",
+        "faz",
+        "ama",
+        "beijo",
+        "fala",
+        "deixa",
+        "sabe"
+      ]
+    },
+    {
+      "tema": "T03",
+      "termos": [
+        "deus",
+        "senhor",
+        "jesus",
+        "és",
+        "glória",
+        "fé",
+        "pois",
+        "aleluia",
+        "santo",
+        "mãos"
+      ]
+    },
+    {
+      "tema": "T04",
+      "termos": [
+        "sol",
+        "mar",
+        "céu",
+        "luz",
+        "lua",
+        "dia",
+        "noite",
+        "terra",
+        "vento",
+        "flor"
+      ]
+    },
+    {
+      "tema": "T05",
+      "termos": [
+        "quero",
+        "ver",
+        "quero ver",
+        "amor quero",
+        "quero quero",
+        "quero amor",
+        "ouvir",
+        "quero ouvir",
+        "ficar",
+        "quero amar"
+      ]
+    },
+    {
+      "tema": "T06",
+      "termos": [
+        "nós",
+        "dois",
+        "nós dois",
+        "depois",
+        "gente",
+        "tempo",
+        "voz",
+        "estamos",
+        "sós",
+        "coisas"
+      ]
+    },
+    {
+      "tema": "T07",
+      "termos": [
+        "samba",
+        "sambar",
+        "cantar",
+        "povo",
+        "gente",
+        "samba samba",
+        "roda",
+        "carnaval",
+        "alegria",
+        "pandeiro"
+      ]
+    },
+    {
+      "tema": "T08",
+      "termos": [
+        "mulher",
+        "quer",
+        "hoje",
+        "casa",
+        "nóis",
+        "cara",
+        "chão",
+        "olha",
+        "pé",
+        "bota"
+      ]
+    },
+    {
+      "tema": "T09",
+      "termos": [
+        "saudade",
+        "peito",
+        "solidão",
+        "dor",
+        "volta",
+        "chora",
+        "embora",
+        "vida",
+        "paixão",
+        "felicidade"
+      ]
+    },
+    {
+      "tema": "T10",
+      "termos": [
+        "amo",
+        "amo amo",
+        "dizer",
+        "dizer amo",
+        "amo quero",
+        "demais",
+        "amo demais",
+        "sei",
+        "amor amo",
+        "amo sei"
+      ]
+    },
+    {
+      "tema": "T11",
+      "termos": [
+        "vem",
+        "vem vem",
+        "bem",
+        "amor vem",
+        "dançar",
+        "dá",
+        "então",
+        "vem amor",
+        "joga",
+        "vem ver"
+      ]
+    },
+    {
+      "tema": "T12",
+      "termos": [
+        "agora",
+        "nunca",
+        "tempo",
+        "chorar",
+        "voltar",
+        "sei",
+        "bem",
+        "vez",
+        "fez",
+        "pode"
+      ]
+    }
+  ],
+  "generos": [
+    "sertanejo",
+    "samba",
+    "forro"
+  ],
+  "versoes": {
+    "numpy": "2.5.4",
+    "scikit-learn": "1.9.1"
+  }
+}

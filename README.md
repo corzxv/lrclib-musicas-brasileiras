@@ -108,3 +108,10 @@ para as contagens e os comandos.
 O piloto compara a faixa mais frequente, uma regressão logística e uma rede MLP.
 As entradas usam apenas a letra para prever o período cadastrado no Kaggle.
 Veja [os resultados e o comando de reprodução](docs/treino/PILOTO.md).
+
+## Evolução das letras no Colab
+
+O [notebook](Evolucao_das_letras_Colab.ipynb) mostra a distribuição de perfis
+de vocabulário ao longo dos anos, dentro de sertanejo, samba e forró. Também
+inclui o treino da rede MLP do piloto como opção. Veja [o relatório e as
+instruções de execução](docs/contexto/RELATORIO.md).
