@@ -1,0 +1,132 @@
+{
+  "registros": 137332,
+  "com_ano": 19605,
+  "com_genero": 20090,
+  "com_ano_e_genero": 19604,
+  "contagens": {
+    "ano_e_genero": 19604,
+    "sem_ano_e_genero": 117241,
+    "somente_ano": 1,
+    "somente_genero": 486
+  },
+  "ano_min": 1941,
+  "ano_max": 2026,
+  "ano_por_fonte": {
+    "kaggle_ano_informado": 16918,
+    "musicbrainz_lancamento_gravacao": 2687
+  },
+  "genero_por_fonte": {
+    "kaggle_faixa": 17216,
+    "musicbrainz_artista": 2252,
+    "musicbrainz_gravacao": 622
+  },
+  "por_decada": [
+    {
+      "decada": 1940,
+      "com_ano": 39,
+      "com_ano_e_genero": 39,
+      "artistas_com_ano_e_genero": 1,
+      "ano_musicbrainz": 39,
+      "ano_kaggle": 0
+    },
+    {
+      "decada": 1950,
+      "com_ano": 46,
+      "com_ano_e_genero": 46,
+      "artistas_com_ano_e_genero": 1,
+      "ano_musicbrainz": 46,
+      "ano_kaggle": 0
+    },
+    {
+      "decada": 1960,
+      "com_ano": 212,
+      "com_ano_e_genero": 212,
+      "artistas_com_ano_e_genero": 3,
+      "ano_musicbrainz": 212,
+      "ano_kaggle": 0
+    },
+    {
+      "decada": 1970,
+      "com_ano": 584,
+      "com_ano_e_genero": 584,
+      "artistas_com_ano_e_genero": 5,
+      "ano_musicbrainz": 584,
+      "ano_kaggle": 0
+    },
+    {
+      "decada": 1980,
+      "com_ano": 570,
+      "com_ano_e_genero": 570,
+      "artistas_com_ano_e_genero": 8,
+      "ano_musicbrainz": 570,
+      "ano_kaggle": 0
+    },
+    {
+      "decada": 1990,
+      "com_ano": 419,
+      "com_ano_e_genero": 419,
+      "artistas_com_ano_e_genero": 7,
+      "ano_musicbrainz": 419,
+      "ano_kaggle": 0
+    },
+    {
+      "decada": 2000,
+      "com_ano": 6334,
+      "com_ano_e_genero": 6334,
+      "artistas_com_ano_e_genero": 496,
+      "ano_musicbrainz": 361,
+      "ano_kaggle": 5973
+    },
+    {
+      "decada": 2010,
+      "com_ano": 7437,
+      "com_ano_e_genero": 7437,
+      "artistas_com_ano_e_genero": 685,
+      "ano_musicbrainz": 286,
+      "ano_kaggle": 7151
+    },
+    {
+      "decada": 2020,
+      "com_ano": 3964,
+      "com_ano_e_genero": 3963,
+      "artistas_com_ano_e_genero": 546,
+      "ano_musicbrainz": 170,
+      "ano_kaggle": 3794
+    }
+  ],
+  "status_musicbrainz": {
+    "encontrada_com_data": 2687,
+    "encontrada_sem_data": 39,
+    "nao_encontrada": 436,
+    "pendente": 134059,
+    "revisar_correspondencia": 111
+  },
+  "composicao_candidatos_documentais": 4,
+  "origens": {
+    "lrclib": {
+      "caminho": "resultados_brasileiros/base_brasileira.sqlite3",
+      "bytes": 1744650240,
+      "mtime_ns": 1793854933822342900,
+      "versao": 1
+    },
+    "musicbrainz": {
+      "caminho": "resultados_musicbrainz/metadados_musicbrainz.csv",
+      "bytes": 28258458,
+      "mtime_ns": 1795484596162184100,
+      "versao": 1
+    },
+    "kaggle": {
+      "caminho": "resultados_cruzamento_spotify/musicas_unicas_por_artista.csv",
+      "bytes": 31787103,
+      "mtime_ns": 1794960600557733600,
+      "versao": 1
+    },
+    "acervos": {
+      "caminho": "docs/historico/amostra_documentada.csv",
+      "bytes": 1157,
+      "mtime_ns": 1795484083323894600,
+      "versao": 1
+    }
+  },
+  "exportou_letras": true
+}

@@ -118,3 +118,6 @@ instruções de execução](docs/contexto/RELATORIO.md).
 
 O [recorte histórico de 1970 a 2026](docs/historico/ESTUDO_1970_2026.md) registra
 a disponibilidade de datas de composição, fontes e exemplos vinculáveis ao LRCLIB.
+
+A [base brasileira consolidada](BASE_METADADOS.md) reúne todos os 137.332 grupos
+com os anos e as listas de gêneros encontrados até agora, com a fonte de cada campo.
