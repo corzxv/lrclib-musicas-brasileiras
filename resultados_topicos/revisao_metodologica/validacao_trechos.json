@@ -1,0 +1,44 @@
+{
+  "configuracoes": {
+    "texto_integral": {
+      "registros": 1172,
+      "textos": 1000,
+      "topicos": 3,
+      "ruido": 479,
+      "ruido_pct": 40.870307167235495,
+      "maior_grupo_pct": 27.901023890784984,
+      "grupos_com_80_pct_de_um_artista": 0,
+      "grupos_maioria_mastruz": 0
+    },
+    "cinco_trechos": {
+      "registros": 1172,
+      "textos": 1000,
+      "topicos": 4,
+      "ruido": 685,
+      "ruido_pct": 58.44709897610922,
+      "maior_grupo_pct": 22.35494880546075,
+      "grupos_com_80_pct_de_um_artista": 0,
+      "grupos_maioria_mastruz": 0
+    }
+  },
+  "coerencia": {
+    "texto_integral": {
+      "npmi_medio": -0.0006917870747689866,
+      "por_topico": {
+        "0": 0.022570284868223774,
+        "1": 0.032794161606630914,
+        "2": -0.05743980769916165
+      }
+    },
+    "cinco_trechos": {
+      "npmi_medio": -0.2456544778476007,
+      "por_topico": {
+        "0": 0.001485721105442558,
+        "1": -0.013141763692482248,
+        "2": -1.0,
+        "3": 0.029038131196636906
+      }
+    }
+  },
+  "janelas_npmi": 502392
+}

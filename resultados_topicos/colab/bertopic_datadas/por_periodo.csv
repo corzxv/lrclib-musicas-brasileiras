@@ -1,0 +1,113 @@
+﻿fonte;intervalo;topico;rotulo;letras;denominador;artistas_dos_registros;percentual
+Kaggle auditado;2000-2004;-1;Ruído (HDBSCAN);1013;3101;353;32.6669
+Kaggle auditado;2000-2004;0;1. amor, quero, vem;1783;3101;353;57.4976
+Kaggle auditado;2000-2004;1;2. deus, jesus, senhor;252;3101;353;8.1264
+Kaggle auditado;2000-2004;2;3. flor, amor, dor;20;3101;353;0.645
+Kaggle auditado;2000-2004;3;4. amor, mastruz, mastruz leite;10;3101;353;0.3225
+Kaggle auditado;2000-2004;4;5. amor, vida, inteira feliz;9;3101;353;0.2902
+Kaggle auditado;2000-2004;5;6. estrada, caminhão, caminhoneiro;11;3101;353;0.3547
+Kaggle auditado;2000-2004;6;7. gol, bola, tch;3;3101;353;0.0967
+Kaggle auditado;2005-2009;-1;Ruído (HDBSCAN);798;2458;331;32.4654
+Kaggle auditado;2005-2009;0;1. amor, quero, vem;1407;2458;331;57.2417
+Kaggle auditado;2005-2009;1;2. deus, jesus, senhor;209;2458;331;8.5028
+Kaggle auditado;2005-2009;2;3. flor, amor, dor;12;2458;331;0.4882
+Kaggle auditado;2005-2009;3;4. amor, mastruz, mastruz leite;4;2458;331;0.1627
+Kaggle auditado;2005-2009;4;5. amor, vida, inteira feliz;6;2458;331;0.2441
+Kaggle auditado;2005-2009;5;6. estrada, caminhão, caminhoneiro;16;2458;331;0.6509
+Kaggle auditado;2005-2009;6;7. gol, bola, tch;6;2458;331;0.2441
+Kaggle auditado;2010-2014;-1;Ruído (HDBSCAN);951;2948;401;32.2592
+Kaggle auditado;2010-2014;0;1. amor, quero, vem;1716;2948;401;58.209
+Kaggle auditado;2010-2014;1;2. deus, jesus, senhor;249;2948;401;8.4464
+Kaggle auditado;2010-2014;2;3. flor, amor, dor;11;2948;401;0.3731
+Kaggle auditado;2010-2014;3;4. amor, mastruz, mastruz leite;1;2948;401;0.0339
+Kaggle auditado;2010-2014;4;5. amor, vida, inteira feliz;6;2948;401;0.2035
+Kaggle auditado;2010-2014;5;6. estrada, caminhão, caminhoneiro;6;2948;401;0.2035
+Kaggle auditado;2010-2014;6;7. gol, bola, tch;8;2948;401;0.2714
+Kaggle auditado;2015-2019;-1;Ruído (HDBSCAN);1165;3770;509;30.9019
+Kaggle auditado;2015-2019;0;1. amor, quero, vem;2324;3770;509;61.6446
+Kaggle auditado;2015-2019;1;2. deus, jesus, senhor;243;3770;509;6.4456
+Kaggle auditado;2015-2019;2;3. flor, amor, dor;7;3770;509;0.1857
+Kaggle auditado;2015-2019;3;4. amor, mastruz, mastruz leite;8;3770;509;0.2122
+Kaggle auditado;2015-2019;4;5. amor, vida, inteira feliz;8;3770;509;0.2122
+Kaggle auditado;2015-2019;5;6. estrada, caminhão, caminhoneiro;7;3770;509;0.1857
+Kaggle auditado;2015-2019;6;7. gol, bola, tch;8;3770;509;0.2122
+Kaggle auditado;2020-2023;-1;Ruído (HDBSCAN);1025;3678;537;27.8684
+Kaggle auditado;2020-2023;0;1. amor, quero, vem;2380;3678;537;64.7091
+Kaggle auditado;2020-2023;1;2. deus, jesus, senhor;257;3678;537;6.9875
+Kaggle auditado;2020-2023;2;3. flor, amor, dor;3;3678;537;0.0816
+Kaggle auditado;2020-2023;3;4. amor, mastruz, mastruz leite;4;3678;537;0.1088
+Kaggle auditado;2020-2023;4;5. amor, vida, inteira feliz;3;3678;537;0.0816
+Kaggle auditado;2020-2023;5;6. estrada, caminhão, caminhoneiro;5;3678;537;0.1359
+Kaggle auditado;2020-2023;6;7. gol, bola, tch;1;3678;537;0.0272
+MusicBrainz – lançamento;1940-1949;-1;Ruído (HDBSCAN);14;26;1;53.8462
+MusicBrainz – lançamento;1940-1949;0;1. amor, quero, vem;12;26;1;46.1538
+MusicBrainz – lançamento;1940-1949;1;2. deus, jesus, senhor;0;26;1;0.0
+MusicBrainz – lançamento;1940-1949;2;3. flor, amor, dor;0;26;1;0.0
+MusicBrainz – lançamento;1940-1949;3;4. amor, mastruz, mastruz leite;0;26;1;0.0
+MusicBrainz – lançamento;1940-1949;4;5. amor, vida, inteira feliz;0;26;1;0.0
+MusicBrainz – lançamento;1940-1949;5;6. estrada, caminhão, caminhoneiro;0;26;1;0.0
+MusicBrainz – lançamento;1940-1949;6;7. gol, bola, tch;0;26;1;0.0
+MusicBrainz – lançamento;1950-1959;-1;Ruído (HDBSCAN);31;80;4;38.75
+MusicBrainz – lançamento;1950-1959;0;1. amor, quero, vem;48;80;4;60.0
+MusicBrainz – lançamento;1950-1959;1;2. deus, jesus, senhor;1;80;4;1.25
+MusicBrainz – lançamento;1950-1959;2;3. flor, amor, dor;0;80;4;0.0
+MusicBrainz – lançamento;1950-1959;3;4. amor, mastruz, mastruz leite;0;80;4;0.0
+MusicBrainz – lançamento;1950-1959;4;5. amor, vida, inteira feliz;0;80;4;0.0
+MusicBrainz – lançamento;1950-1959;5;6. estrada, caminhão, caminhoneiro;0;80;4;0.0
+MusicBrainz – lançamento;1950-1959;6;7. gol, bola, tch;0;80;4;0.0
+MusicBrainz – lançamento;1960-1969;-1;Ruído (HDBSCAN);426;1043;20;40.8437
+MusicBrainz – lançamento;1960-1969;0;1. amor, quero, vem;586;1043;20;56.1841
+MusicBrainz – lançamento;1960-1969;1;2. deus, jesus, senhor;16;1043;20;1.534
+MusicBrainz – lançamento;1960-1969;2;3. flor, amor, dor;9;1043;20;0.8629
+MusicBrainz – lançamento;1960-1969;3;4. amor, mastruz, mastruz leite;0;1043;20;0.0
+MusicBrainz – lançamento;1960-1969;4;5. amor, vida, inteira feliz;0;1043;20;0.0
+MusicBrainz – lançamento;1960-1969;5;6. estrada, caminhão, caminhoneiro;3;1043;20;0.2876
+MusicBrainz – lançamento;1960-1969;6;7. gol, bola, tch;3;1043;20;0.2876
+MusicBrainz – lançamento;1970-1979;-1;Ruído (HDBSCAN);1022;2226;36;45.9119
+MusicBrainz – lançamento;1970-1979;0;1. amor, quero, vem;1069;2226;36;48.0234
+MusicBrainz – lançamento;1970-1979;1;2. deus, jesus, senhor;90;2226;36;4.0431
+MusicBrainz – lançamento;1970-1979;2;3. flor, amor, dor;23;2226;36;1.0332
+MusicBrainz – lançamento;1970-1979;3;4. amor, mastruz, mastruz leite;0;2226;36;0.0
+MusicBrainz – lançamento;1970-1979;4;5. amor, vida, inteira feliz;7;2226;36;0.3145
+MusicBrainz – lançamento;1970-1979;5;6. estrada, caminhão, caminhoneiro;5;2226;36;0.2246
+MusicBrainz – lançamento;1970-1979;6;7. gol, bola, tch;10;2226;36;0.4492
+MusicBrainz – lançamento;1980-1989;-1;Ruído (HDBSCAN);1082;2678;45;40.4033
+MusicBrainz – lançamento;1980-1989;0;1. amor, quero, vem;1432;2678;45;53.4727
+MusicBrainz – lançamento;1980-1989;1;2. deus, jesus, senhor;122;2678;45;4.5556
+MusicBrainz – lançamento;1980-1989;2;3. flor, amor, dor;17;2678;45;0.6348
+MusicBrainz – lançamento;1980-1989;3;4. amor, mastruz, mastruz leite;0;2678;45;0.0
+MusicBrainz – lançamento;1980-1989;4;5. amor, vida, inteira feliz;19;2678;45;0.7095
+MusicBrainz – lançamento;1980-1989;5;6. estrada, caminhão, caminhoneiro;1;2678;45;0.0373
+MusicBrainz – lançamento;1980-1989;6;7. gol, bola, tch;5;2678;45;0.1867
+MusicBrainz – lançamento;1990-1999;-1;Ruído (HDBSCAN);1412;3583;56;39.4083
+MusicBrainz – lançamento;1990-1999;0;1. amor, quero, vem;1892;3583;56;52.8049
+MusicBrainz – lançamento;1990-1999;1;2. deus, jesus, senhor;175;3583;56;4.8842
+MusicBrainz – lançamento;1990-1999;2;3. flor, amor, dor;29;3583;56;0.8094
+MusicBrainz – lançamento;1990-1999;3;4. amor, mastruz, mastruz leite;39;3583;56;1.0885
+MusicBrainz – lançamento;1990-1999;4;5. amor, vida, inteira feliz;12;3583;56;0.3349
+MusicBrainz – lançamento;1990-1999;5;6. estrada, caminhão, caminhoneiro;6;3583;56;0.1675
+MusicBrainz – lançamento;1990-1999;6;7. gol, bola, tch;18;3583;56;0.5024
+MusicBrainz – lançamento;2000-2009;-1;Ruído (HDBSCAN);1510;3994;62;37.8067
+MusicBrainz – lançamento;2000-2009;0;1. amor, quero, vem;2151;3994;62;53.8558
+MusicBrainz – lançamento;2000-2009;1;2. deus, jesus, senhor;263;3994;62;6.5849
+MusicBrainz – lançamento;2000-2009;2;3. flor, amor, dor;19;3994;62;0.4757
+MusicBrainz – lançamento;2000-2009;3;4. amor, mastruz, mastruz leite;26;3994;62;0.651
+MusicBrainz – lançamento;2000-2009;4;5. amor, vida, inteira feliz;11;3994;62;0.2754
+MusicBrainz – lançamento;2000-2009;5;6. estrada, caminhão, caminhoneiro;4;3994;62;0.1002
+MusicBrainz – lançamento;2000-2009;6;7. gol, bola, tch;10;3994;62;0.2504
+MusicBrainz – lançamento;2010-2019;-1;Ruído (HDBSCAN);1147;3021;64;37.9676
+MusicBrainz – lançamento;2010-2019;0;1. amor, quero, vem;1695;3021;64;56.1072
+MusicBrainz – lançamento;2010-2019;1;2. deus, jesus, senhor;157;3021;64;5.197
+MusicBrainz – lançamento;2010-2019;2;3. flor, amor, dor;8;3021;64;0.2648
+MusicBrainz – lançamento;2010-2019;3;4. amor, mastruz, mastruz leite;2;3021;64;0.0662
+MusicBrainz – lançamento;2010-2019;4;5. amor, vida, inteira feliz;6;3021;64;0.1986
+MusicBrainz – lançamento;2010-2019;5;6. estrada, caminhão, caminhoneiro;3;3021;64;0.0993
+MusicBrainz – lançamento;2010-2019;6;7. gol, bola, tch;3;3021;64;0.0993
+MusicBrainz – lançamento;2020-2026;-1;Ruído (HDBSCAN);477;1235;52;38.6235
+MusicBrainz – lançamento;2020-2026;0;1. amor, quero, vem;729;1235;52;59.0283
+MusicBrainz – lançamento;2020-2026;1;2. deus, jesus, senhor;13;1235;52;1.0526
+MusicBrainz – lançamento;2020-2026;2;3. flor, amor, dor;0;1235;52;0.0
+MusicBrainz – lançamento;2020-2026;3;4. amor, mastruz, mastruz leite;10;1235;52;0.8097
+MusicBrainz – lançamento;2020-2026;4;5. amor, vida, inteira feliz;6;1235;52;0.4858
+MusicBrainz – lançamento;2020-2026;5;6. estrada, caminhão, caminhoneiro;0;1235;52;0.0
+MusicBrainz – lançamento;2020-2026;6;7. gol, bola, tch;0;1235;52;0.0

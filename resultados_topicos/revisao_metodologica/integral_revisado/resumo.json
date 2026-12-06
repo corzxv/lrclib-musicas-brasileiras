@@ -1,0 +1,23 @@
+{
+  "registros": 34528,
+  "decisoes": {
+    "aceita": 41,
+    "mantida_no_ruido": 42
+  },
+  "atribuicoes_por_etapa": {
+    "agrupamento_integral": 22076,
+    "ruido_mantido": 12331,
+    "revisao_de_transcricao": 80,
+    "proposta_lexical_com_leitura": 41
+  },
+  "registros_por_topico": {
+    "0": 19527,
+    "-1": 12331,
+    "1": 2176,
+    "-2": 80,
+    "2": 177,
+    "4": 97,
+    "5": 64,
+    "6": 76
+  }
+}

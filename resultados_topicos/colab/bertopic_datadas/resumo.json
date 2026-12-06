@@ -1,0 +1,17 @@
+{
+  "metodo": "bertopic",
+  "grupos_base": 36179,
+  "letras_ajuste": 30472,
+  "textos_distintos_com_letra": 30472,
+  "com_ano_consolidado": 36179,
+  "sem_ano_consolidado": 0,
+  "kaggle_auditado": 15955,
+  "musicbrainz_com_ano": 23010,
+  "sem_topico": 13035,
+  "sem_texto": 0,
+  "topicos_encontrados": 7,
+  "percentual_ruido": 36.0292,
+  "modo_descoberta": "direta",
+  "min_cluster_size": 50,
+  "min_samples": 5
+}

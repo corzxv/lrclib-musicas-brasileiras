@@ -7,7 +7,6 @@ import json
 from collections import defaultdict
 from zipfile import ZipFile
 
-import matplotlib.pyplot as plt
 import numpy as np
 import sklearn
 from sklearn.decomposition import NMF
@@ -65,9 +64,7 @@ def carregar(arquivo_zip):
     return registros
 
 
-def aprender_temas(registros, n_temas=12, semente=20261123):
-    treino = [i for i, r in enumerate(registros) if r["conjunto"] == "treino"]
-    letras = [r["letra"] for r in registros]
+def ajustar_nmf(letras_treino, n_temas, semente):
     tfidf = TfidfVectorizer(
         stop_words=STOPWORDS, min_df=8, max_df=0.35, max_features=10000,
         token_pattern=r"(?u)\b[^\W\d_]{2,}\b", ngram_range=(1, 2),
@@ -75,8 +72,15 @@ def aprender_temas(registros, n_temas=12, semente=20261123):
     )
     nmf = NMF(n_components=n_temas, init="nndsvda", max_iter=400, tol=0.001, random_state=semente)
     with threadpool_limits(limits=2):
-        x_treino = tfidf.fit_transform(letras[i] for i in treino)
-        nmf.fit(x_treino)
+        nmf.fit(tfidf.fit_transform(letras_treino))
+    return tfidf, nmf
+
+
+def aprender_temas(registros, n_temas=12, semente=20261123):
+    treino = [i for i, r in enumerate(registros) if r["conjunto"] == "treino"]
+    letras = [r["letra"] for r in registros]
+    tfidf, nmf = ajustar_nmf((letras[i] for i in treino), n_temas, semente)
+    with threadpool_limits(limits=2):
         pesos = nmf.transform(tfidf.transform(letras))
     # Corrige a escala das componentes antes de obter proporções em cada letra.
     pesos *= nmf.components_.sum(axis=1)
@@ -158,6 +162,8 @@ def salvar_temas(saida, registros, temas, pesos, ajuste):
 
 
 def grafico_temas(series, temas, caminho):
+    import matplotlib.pyplot as plt
+
     valores = {(r["genero"], r["periodo"], r["tema"]): r["peso_medio_por_artista_pct"] for r in series}
     fig, eixos = plt.subplots(1, 3, figsize=(16, 7.6), sharey=True, layout="constrained")
     maximo = max(valores.values())

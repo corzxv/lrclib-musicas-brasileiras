@@ -1,0 +1,26 @@
+{
+  "textos_treino": 10500,
+  "textos_calibracao": 3351,
+  "textos_teste": 5115,
+  "topicos": {
+    "1": {
+      "calibrado": true,
+      "calibracao_n": 354,
+      "calibracao_concordancia": 0.9576271186440678,
+      "teste_n": 232,
+      "teste_concordantes": 220,
+      "limiar": 0.08376362100243569,
+      "vantagem": 0.03,
+      "passou_teste": true,
+      "propostas_distintas": 83
+    },
+    "5": {
+      "calibrado": false,
+      "propostas_distintas": 0
+    },
+    "6": {
+      "calibrado": false,
+      "propostas_distintas": 0
+    }
+  }
+}

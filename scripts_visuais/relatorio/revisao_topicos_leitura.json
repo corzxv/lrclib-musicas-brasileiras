@@ -1,0 +1,112 @@
+{
+  "configuracao": "integral_revisado",
+  "config_exploratoria": "umap_loreane",
+  "decisao_modelo": "<b>Para a análise principal, mantive as letras integrais.</b> O resultado de 15,77% de ruído concentrou 78,47% dos registros num grupo e manteve a assinatura de intérprete. A limpeza retirou esse agrupamento dos ensaios seguintes, que ficaram com 68,98% a 86,46% de ruído. A taxa, sozinha, favoreceria a configuração com pior separação temática.",
+  "validacao_trechos": "No teste pareado com 1.000 textos distintos limpos, o texto integral teve 40,87% de ruído e NPMI de −0,001. Cinco versos deram 58,45% e −0,246 com as mesmas opções. Essa diferença orientou a escolha. O efeito da limpeza no ajuste integral da coorte completa ainda precisa ser medido.",
+  "mastruz": "Na referência, os 80 registros vinham da banda e 79 citavam “Mastruz”. Nos ensaios, removemos a assinatura antes de calcular os vetores. Com as opções do UMAP da dissertação, 55 dos 80 foram para o ruído e 25 se distribuíram por outros grupos. Na leitura principal os 80 registros ficam em revisão de transcrição, com o total da base preservado.",
+  "intro_topicos": "Seis grupos da rodada integral seguem na análise, com os identificadores de origem. Os exemplos mostram o que sustenta cada nome e onde versões ou letras de assuntos diferentes afetam a leitura.",
+  "leitura_ruido": "Comparei os textos do ruído com o vocabulário de grupos que tinham assuntos claros. Em fé e louvor, 220 de 232 sugestões feitas para letras já agrupadas de outros artistas coincidiram com o rótulo de referência. Das 83 propostas no ruído, a leitura confirmou <b>41</b>. Por exemplo, <i>Filho do Dono</i> trata de louvor. Em <i>Rosa</i>, as referências a Deus fazem parte de uma declaração amorosa. Estrada e futebol ficaram abaixo do critério de calibração para propor mudanças.",
+  "leitura_tempo": "O grupo amplo sobe de <b>47,74% para 64,00%</b>. Como reúne assuntos variados, a curva descreve a presença do grupo no catálogo. Os grupos de afetos e memória e de futebol perdem participação entre as pontas. Versões e medleys influenciam essas curvas. Após a revisão, há <b>22.117 registros nos seis grupos</b>, <b>12.331 no ruído (35,71%)</b> e <b>80 em revisão de transcrição</b>.",
+  "teste_sensibilidade": "Contar cada texto idêntico uma vez por década mantém o aumento do grupo amplo. Em fé e louvor, as pontas vão de 4,53% para 6,08% na base consolidada, e de 4,53% para 1,27% usando só o MusicBrainz como fonte prioritária. A direção depende da fonte de data e do perfil dos artistas.",
+  "conclusao": "<b>Parecer para o trabalho.</b> Use as letras integrais e mantenha o ruído visível. Trate assinaturas de transcrição como diagnóstico e leia exemplos antes de validar novos tópicos. Os testes mostram que uma redução grande de ruído pode vir da criação de um grupo amplo demais. Aqui a redução defensável veio de 41 decisões revisadas, e o ensaio mais detalhado abriu pistas sobre samba, vida rural e dança.",
+  "topicos": [
+    {
+      "id": 0,
+      "rotulo": "Vocabulário afetivo (amplo)",
+      "exemplos": "Te Amo Cada Vez Mais e Larga Meu Pé, Reumatismo",
+      "leitura": "Amor aparece nos textos centrais. A amostra também contém música, humor e convivência."
+    },
+    {
+      "id": 1,
+      "rotulo": "Fé e louvor",
+      "exemplos": "Quarto Secreto e Momento da Oração",
+      "leitura": "Fé, oração e louvor ocorrem em diferentes intérpretes. Inclui as 41 propostas confirmadas na leitura."
+    },
+    {
+      "id": 2,
+      "rotulo": "Afetos e memória",
+      "exemplos": "Meu Primeiro Amor e Folhas Secas",
+      "leitura": "Saudade e perda aparecem nos exemplos. Versões de Meu Primeiro Amor pesam no núcleo."
+    },
+    {
+      "id": 4,
+      "rotulo": "Paz e relações (misto)",
+      "exemplos": "A Paz e Faltando Um Pedaço",
+      "leitura": "Coexistem versões de A Paz, letras sobre relacionamentos e outros assuntos."
+    },
+    {
+      "id": 5,
+      "rotulo": "Estrada e saudade",
+      "exemplos": "Poeira da Estrada e Sozinho na Estrada",
+      "leitura": "Viagem, caminhoneiros, boiadeiros e saudade aparecem em repertórios de artistas diferentes."
+    },
+    {
+      "id": 6,
+      "rotulo": "Futebol e torcida",
+      "exemplos": "Bí-Campeão Mundial e Geraldinos e Arquibaldos",
+      "leitura": "Times e jogos aparecem junto com versões e medleys. Jorge Ben Jor tem 29 dos 76 registros."
+    }
+  ],
+  "topicos_exploratorios": [
+    {
+      "id": 0,
+      "rotulo": "Relações e amor",
+      "leitura": "Romances, separação e saudade. Exemplo de Marisa Monte em Você Não Serve pra Mim."
+    },
+    {
+      "id": 1,
+      "rotulo": "Oração e louvor",
+      "leitura": "Referências a Deus e oração, como em Marca da Promessa de Davi Sacer."
+    },
+    {
+      "id": 2,
+      "rotulo": "Samba e roda",
+      "leitura": "O próprio samba aparece como assunto. Desde Que o Samba É Samba é um exemplo."
+    },
+    {
+      "id": 3,
+      "rotulo": "Despedidas e relações",
+      "leitura": "Grupo misto que reúne separações e letras com outros assuntos."
+    },
+    {
+      "id": 4,
+      "rotulo": "Água e paisagens",
+      "leitura": "Mar, rios, lua e imagens da natureza. Memória das Águas está entre os exemplos."
+    },
+    {
+      "id": 5,
+      "rotulo": "Dança e festa",
+      "leitura": "Convites para dançar e comandos corporais, como em Vai Ter Piseiro."
+    },
+    {
+      "id": 6,
+      "rotulo": "Refrões e vocalizações",
+      "leitura": "O padrão inclui sílabas cantadas e frases repetidas, com assuntos variados."
+    },
+    {
+      "id": 7,
+      "rotulo": "Viola e vida rural",
+      "leitura": "Viola, boiadeiro e campo. Inclui Menino da Porteira e Minha Viola."
+    },
+    {
+      "id": 8,
+      "rotulo": "Saudade do sertão",
+      "leitura": "Terra natal, lembrança e paisagem. Inclui Saudade da Minha Terra e Luar do Sertão."
+    },
+    {
+      "id": 9,
+      "rotulo": "Vocabulário afetivo (misto)",
+      "leitura": "Amor e saudade com alguns refrões repetidos e exemplos de outros assuntos."
+    }
+  ],
+  "curvas": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6,
+    -1
+  ],
+  "altura_grafico": 355
+}

@@ -1,0 +1,12 @@
+{
+  "metodo": "nmf",
+  "grupos_base": 137332,
+  "letras_ajuste": 500,
+  "textos_distintos_com_letra": 114505,
+  "com_ano_consolidado": 36179,
+  "sem_ano_consolidado": 101153,
+  "kaggle_auditado": 15955,
+  "musicbrainz_com_ano": 23010,
+  "sem_topico": 15,
+  "sem_texto": 0
+}

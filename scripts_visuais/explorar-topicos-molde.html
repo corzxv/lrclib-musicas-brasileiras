@@ -1,0 +1,93 @@
+<section id="letras-topicos-1970-2026" data-viz-composition aria-label="Exploração de tópicos nas letras brasileiras">
+  <h2>Onde estão os tópicos</h2>
+  <div class="viz-controls letras-controles">
+    <label class="form-label" for="letras-modo">Modelo
+      <select id="letras-modo" class="form-select">
+        <option value="exploratorio">Ensaio com trechos limpos</option>
+        <option value="integral">Análise integral revisada</option>
+      </select>
+    </label>
+    <label class="form-label" for="letras-grupo">Grupo
+      <select id="letras-grupo" class="form-select" aria-describedby="letras-leitura">
+        <option value="5">Dança e festa</option>
+      </select>
+    </label>
+  </div>
+  <div class="letras-textos" aria-live="polite">
+    <p id="letras-resumo" class="tabular-nums"></p>
+    <p id="letras-leitura"></p>
+    <p id="letras-exemplos" class="text-small"></p>
+  </div>
+  <div class="letras-graficos">
+    <div data-viz-container="mapa"></div>
+    <div data-viz-container="tempo"></div>
+  </div>
+  <p id="letras-base" class="text-small text-muted"></p>
+  <!-- DADOS_DOS_GRAFICOS -->
+</section>
+<style>
+  #letras-topicos-1970-2026 .letras-controles { margin-top: calc(var(--font-size-base) * .6); }
+  #letras-topicos-1970-2026 .letras-textos { display: grid; gap: calc(var(--font-size-base) * .36); margin-top: calc(var(--font-size-base) * .5); }
+  #letras-topicos-1970-2026 .letras-graficos { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--font-size-base); margin-top: var(--font-size-base); }
+  #letras-topicos-1970-2026 #letras-base { margin-top: calc(var(--font-size-base) * .55); }
+  @media (min-width: 820px) {
+    #letras-topicos-1970-2026 .letras-graficos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>
+<script type="module">
+  import { mountChart } from "https://persistent.oaistatic.com/plugins/visualize/charts/1.8.1/element.js";
+  const root = document.getElementById("letras-topicos-1970-2026");
+  const dados = JSON.parse(root.querySelector("#letras-dados").textContent);
+  const configuracoes = new Map(Array.from(root.querySelectorAll("[data-viz-chart]"), el => [el.id, JSON.parse(el.textContent)]));
+  const modos = root.querySelector("#letras-modo");
+  const grupos = root.querySelector("#letras-grupo");
+  const numero = new Intl.NumberFormat("pt-BR");
+  const pct = new Intl.NumberFormat("pt-BR", {style:"percent",minimumFractionDigits:2,maximumFractionDigits:2});
+  let mapa, linha;
+
+  function selecionar(modelo, topico) {
+    const conjunto = dados[modelo];
+    if (!conjunto || !Object.hasOwn(conjunto.grupos, topico)) return;
+    modos.value = modelo;
+    grupos.replaceChildren(...Object.entries(conjunto.grupos).map(([id, g]) => new Option(g.nome, id)));
+    grupos.value = topico;
+    const g = conjunto.grupos[topico];
+    const mapaConfig = configuracoes.get(`letras-${modelo}-${topico}-mapa`);
+    const linhaConfig = configuracoes.get(`letras-${modelo}-${topico}-tempo`);
+    if (mapa) {
+      mapa.config = mapaConfig;
+      linha.config = linhaConfig;
+    } else {
+      mapa = mountChart(root.querySelector('[data-viz-container="mapa"]'), mapaConfig);
+      linha = mountChart(root.querySelector('[data-viz-container="tempo"]'), linhaConfig);
+    }
+    root.querySelector("#letras-resumo").textContent = `${numero.format(g.total)} registros no grupo em 1970–2026 · ${pct.format(g.inicio)} em 1970–79 e ${pct.format(g.fim)} em 2020–26`;
+    root.querySelector("#letras-leitura").textContent = g.descricao;
+    root.querySelector("#letras-exemplos").textContent = g.exemplos.replaceAll(" | ", "  •  ");
+    root.querySelector("#letras-base").textContent = `${numero.format(conjunto.amostra)} letras distintas no mapa, amostradas por grupo. As curvas usam os 34.528 registros. ${conjunto.nota}`;
+  }
+
+  function guardar() {
+    window.openai?.setWidgetState?.({ modelContent: { modelo: modos.value, topico: grupos.value } })?.catch(() => {});
+  }
+
+  function restaurar(estado) {
+    const salvo = estado?.modelContent;
+    if (salvo && Object.hasOwn(dados, salvo.modelo) && Object.hasOwn(dados[salvo.modelo].grupos, salvo.topico)) {
+      selecionar(salvo.modelo, salvo.topico);
+      return true;
+    }
+    return false;
+  }
+
+  if (!restaurar(window.openai?.widgetState)) selecionar("exploratorio", "5");
+  modos.addEventListener("change", () => {
+    selecionar(modos.value, modos.value === "integral" ? "0" : "5");
+    guardar();
+  });
+  grupos.addEventListener("change", () => {
+    selecionar(modos.value, grupos.value);
+    guardar();
+  });
+  window.addEventListener("openai:set_globals", event => restaurar(event.detail?.globals?.widgetState));
+</script>

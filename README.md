@@ -1,9 +1,80 @@
-# Letras brasileiras no LRCLIB
+# O que dizem as letras brasileiras, 1970–2026
 
-Projeto da disciplina de Redes Neurais. Extração de letras
-em português de artistas associados ao Brasil, a partir do dump SQLite do LRCLIB.
+Projeto da disciplina de Redes Neurais da UnB. O estudo investiga como os
+assuntos das letras variam no catálogo ao longo do tempo. O recorte final usa
+**34.528 registros, 29.376 textos distintos e 1.064 artistas**, de 1970 a 2026.
+As letras vieram do LRCLIB e os anos de catálogo vieram do MusicBrainz ou
+do Kaggle. Cada registro corresponde a um par artista e título-base.
 
-## Resultado
+## Comece por aqui
+
+| Material | O que contém |
+| --- | --- |
+| [Apresentação editável](apresentacao/O_que_dizem_as_letras_brasileiras_1970_2026.pptx) | 120 slides com método, mapas por grupo, séries, exemplos e fontes externas. |
+| [Painel interativo](apresentacao/painel_topicos.html) | Baixe o HTML e abra no navegador com acesso à internet para escolher grupos e períodos. |
+| [Relatório metodológico](output/pdf/Relatorio_metodologico_letras_1970_2026.pdf) | Preparação das letras, comparação de ajustes, revisão do ruído e interpretação das tendências. |
+| [Colab de reprodução](Reproduzir_Estudo_1970_2026_Colab.ipynb) | Recria os gráficos do recorte final usando as atribuições e os dados já calculados. |
+| [ZIP do estudo](materiais/estudo_letras_1970_2026.zip) | Código, instruções, atribuições, painel, GIFs e tabelas em um pacote para baixar. |
+| [Insumos de modelagem](materiais/insumos_privados_modelagem_1970_2026.zip) | Letras do recorte, metadados mínimos, versões e instruções para repetir o ajuste. |
+| [Arquivos para um Projeto do ChatGPT](materiais/chatgpt/) | Contexto da pesquisa, código para consulta, dados dos slides e relatório. |
+
+## Método e resultados
+
+A metodologia adapta *JuriDiscovery*, dissertação de Loreane Evelyn Nazareth
+Brandizzi (UnB, 2026). O encoder multilíngue E5 representa o texto. UMAP e
+HDBSCAN formam agrupamentos por vizinhança e densidade. c-TF-IDF e exemplos
+ajudam a interpretar os grupos. Uma projeção UMAP separada gera os mapas em
+duas dimensões. As proporções usam todos os registros da faixa, inclusive
+o ruído. A faixa final cobre 2020 a 2026.
+
+A análise integral revisada tem seis grupos e 35,71% no ruído. O ensaio com
+até cinco versos distintos tem dez grupos e 78,91% no ruído. No ensaio,
+**Dança e festa passa de 0,99% a 3,90%** e **Água e paisagens passa de
+3,98% a 0,92%** entre as duas pontas do recorte. As direções se mantêm em
+recortes alternativos. A evolução de Fé e louvor depende da fonte do ano.
+A triagem encontra mais sinalizações de conteúdo sexual na faixa recente.
+Para criminalidade e violência, a evolução temática ficou inconclusiva.
+
+- [Guia de resultados e exemplos](resultados_topicos/exploracao_visual/LEIA-ME.md)
+- [GIF dos mapas](resultados_topicos/exploracao_visual/mapas_dos_topicos.gif)
+- [GIF de Dança e festa e Água e paisagens](resultados_topicos/exploracao_visual/danca_e_paisagens.gif)
+- [Dados dos gráficos e dos 120 slides](scripts_visuais/dados_deck_120.json)
+- [Atribuições, comparações e decisões da revisão](resultados_topicos/revisao_metodologica/)
+
+## Reprodução
+
+Baixe o notebook de reprodução e o ZIP do estudo e abra o notebook no
+Google Colab. A primeira célula de execução pede o ZIP. O notebook
+reconstrói os gráficos a partir dos CSVs versionados. Na cópia local
+extraída, execute os comandos da pasta do projeto.
+
+```text
+python -m pip install -r requirements-visuais.txt
+python scripts_visuais/gerar_exploracao_visual.py
+```
+
+O ZIP de insumos contém `LEIA-ME-INSUMOS.md` para executar a modelagem a
+partir das letras. Os scripts [revisar_topicos.py](revisar_topicos.py) e
+[auditar_reatribuicao_topicos.py](auditar_reatribuicao_topicos.py) registram
+os ensaios e a revisão integral. O código dos gráficos, do painel e da
+apresentação está em [scripts_visuais](scripts_visuais/).
+
+## Rodadas anteriores
+
+- [Proposta de pesquisa](docs/PROPOSTA_PESQUISA.md) e [piloto com 500 letras](docs/RESULTADOS_PILOTO_TOPICOS.md)
+- [Notebook de evolução sobre a base ampla](Topicos_das_Letras_no_Tempo_Colab.ipynb) e [guia de execução](docs/COLAB_EVOLUCAO_TOPICOS.md)
+- [Notebook de ajuste da base datada](Topicos_Base_Datada_Colab.ipynb), [resultados](docs/RESULTADOS_BASE_DATADA.md) e [visuais da rodada anterior](docs/PRODUTO_FINAL_TOPICOS.md)
+
+```powershell
+.\.venv\Scripts\python.exe .\preparar_corpus_topicos.py
+```
+
+O comando usa o cruzamento e a auditoria descritos abaixo e salva o corpus
+local em `resultados_topicos/descoberta/corpus_topicos.jsonl.gz`. O script
+`descobrir_topicos.py` executa o piloto e gera a lista de tópicos e de letras
+para revisão.
+
+## Base de letras do LRCLIB
 
 | Medida | Quantidade |
 | --- | ---: |
@@ -29,7 +100,7 @@ estão incluídos nesta versão.
 O filtro é automático. A referência não cobre todos os artistas brasileiros
 e a correspondência por nome pode ter homônimos.
 
-## Executar
+## Executar a extração do LRCLIB
 
 Requer Python 3.11 ou superior e o dump original disponível no computador.
 No PowerShell, dentro da pasta do projeto:
@@ -55,8 +126,9 @@ uma execução interrompida, repita o comando.
 - `test_*.py`: testes de seleção, retomada e agrupamento.
 - [EXECUTAR_BASE_BR.md](EXECUTAR_BASE_BR.md): instruções detalhadas.
 
-Bancos SQLite, letras, modelo, caches e ambiente Python ficam fora do Git.
-O repositório guarda o código, o catálogo consolidado, a documentação e os resumos.
+O dump SQLite, os caches, os modelos baixados e os ambientes Python ficam
+fora do Git. Para reproduzir a modelagem, o repositório privado inclui o
+recorte de letras de 1970 a 2026 no ZIP de insumos.
 
 ## Datas e gêneros
 
@@ -96,20 +168,20 @@ Kaggle e podem refletir relançamentos de letras antigas.
 Veja [AUDITAR_BASE.md](AUDITAR_BASE.md) para consultar o relatório, gráficos e
 casos sinalizados. Não há treinamento de rede nesta etapa.
 
-## Preparação para o treino
+## Preparação do piloto anterior de previsão por período
 
 Os 17.239 grupos foram divididos em treino, validação e teste para prever o
 período informado no Kaggle pela letra. Cada artista e cada texto normalizado
 idêntico ficam em um único conjunto. Veja [PREPARAR_TREINO.md](PREPARAR_TREINO.md)
 para as contagens e os comandos.
 
-## Primeiro modelo
+## Resultados do piloto de previsão por período
 
 O piloto compara a faixa mais frequente, uma regressão logística e uma rede MLP.
 As entradas usam apenas a letra para prever o período cadastrado no Kaggle.
 Veja [os resultados e o comando de reprodução](docs/treino/PILOTO.md).
 
-## Evolução das letras no Colab
+## Análises exploratórias anteriores no Colab
 
 O [notebook](Evolucao_das_letras_Colab.ipynb) mostra a distribuição de perfis
 de vocabulário ao longo dos anos, dentro de sertanejo, samba e forró. Também

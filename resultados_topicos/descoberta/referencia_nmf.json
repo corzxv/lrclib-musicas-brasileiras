@@ -1,0 +1,289 @@
+{
+  "metodo": "TF-IDF + NMF",
+  "exploratorio": true,
+  "parametros": {
+    "ajuste": 2250,
+    "termos": 2819,
+    "iteracoes_nmf": 147,
+    "limite_iteracoes_nmf": 400,
+    "sem_peso": 0
+  },
+  "topicos": [
+    {
+      "tema": "T01",
+      "termos": [
+        "sei",
+        "amar",
+        "esquecer",
+        "voltar",
+        "nunca",
+        "vez",
+        "dar",
+        "fazer",
+        "ficar",
+        "assim"
+      ],
+      "letras_com_maior_peso": 283,
+      "ids_representativos": [
+        "07371644655fb9055b29b292654f6835",
+        "5ef6df7a0059fad15b4185c12ae9feae",
+        "a6fc68612e8d609dd1786ac260303d16",
+        "d243ba2d6c28876d826e4d105170c14d",
+        "c7d06e9724e67fcc68df6605c27ac346"
+      ]
+    },
+    {
+      "tema": "T02",
+      "termos": [
+        "deus",
+        "senhor",
+        "és",
+        "jesus",
+        "glória",
+        "aleluia",
+        "fé",
+        "pois",
+        "filho",
+        "poder"
+      ],
+      "letras_com_maior_peso": 191,
+      "ids_representativos": [
+        "863e1fefef9d2bceed462c426462fd8e",
+        "a6f47e8531bc1558b0a8fbdeddb54a42",
+        "9b9f35aefa2a6ad96e38f0e4eba2f0f3",
+        "2f579031248f15d6b5991c9add6538a0",
+        "94b3d337a07219ab67f16ab5f42ae14a"
+      ]
+    },
+    {
+      "tema": "T03",
+      "termos": [
+        "quer",
+        "hoje",
+        "olha",
+        "mulher",
+        "dela",
+        "pode",
+        "cara",
+        "casa",
+        "chão",
+        "pé"
+      ],
+      "letras_com_maior_peso": 560,
+      "ids_representativos": [
+        "7db90e8b28e371353e68ad0bbdbd6619",
+        "3d30989675fe01178bc2dd88700cd769",
+        "f43d28c9c6bf2781a0f1e27fec22a988",
+        "a35b9939c4ee1e447e0f4fb505a0efd5",
+        "2c65e8d0826e8a19c6dc4c35353100f3"
+      ]
+    },
+    {
+      "tema": "T04",
+      "termos": [
+        "coração",
+        "saudade",
+        "paixão",
+        "solidão",
+        "peito",
+        "chora",
+        "embora",
+        "dor",
+        "volta",
+        "fora"
+      ],
+      "letras_com_maior_peso": 216,
+      "ids_representativos": [
+        "09eda26288a6c9244f34bfe0c65399ef",
+        "b7a6b970c35b87ab64a59f36abab3374",
+        "f8274f56a5c084c4daf3aa59a830eb3f",
+        "328a5a5c967cf630f3a5b0c3b6ac3c42",
+        "64cc4e8dff9b452d937aad62d31f37f0"
+      ]
+    },
+    {
+      "tema": "T05",
+      "termos": [
+        "quero",
+        "ver",
+        "quero ver",
+        "quero quero",
+        "quero amor",
+        "quero amar",
+        "ouvir",
+        "quero ouvir",
+        "preciso",
+        "amor quero"
+      ],
+      "letras_com_maior_peso": 64,
+      "ids_representativos": [
+        "b21ea8d9fcfdb4e7ed610fff18169100",
+        "a3fa5700f80f1a1942c877f5ce4a56f0",
+        "89f926221d9ab2ac63b80203ad9c0ea9",
+        "79dcad11afead538f6ee4f6b8de185da",
+        "47d365292102b2bfe45049d9e79c1b60"
+      ]
+    },
+    {
+      "tema": "T06",
+      "termos": [
+        "vida",
+        "bem",
+        "viver",
+        "gente",
+        "faz",
+        "feliz",
+        "sempre",
+        "mundo",
+        "assim",
+        "tempo"
+      ],
+      "letras_com_maior_peso": 288,
+      "ids_representativos": [
+        "75398e4516c25beb00fdda9ac8f2b055",
+        "b83dfdfc1393f109a8f41eb7d7fefddd",
+        "bfd72d45af7fa55a743e8dab62c3e3b4",
+        "477c95b166f1bd967c6a8f64a7174e11",
+        "2eb8e408ea0abfe117c0866562d9e47c"
+      ]
+    },
+    {
+      "tema": "T07",
+      "termos": [
+        "boca",
+        "gente",
+        "cama",
+        "ama",
+        "cê",
+        "beijo",
+        "louca",
+        "gostoso",
+        "beija",
+        "roupa"
+      ],
+      "letras_com_maior_peso": 167,
+      "ids_representativos": [
+        "be23134a64b8c42a419416a28e700589",
+        "09782911dc99e6a196c6b5396c9d04a3",
+        "ff7195a81ecd88b3ef9d7c9609ddf66f",
+        "cd00d266fea1c1cdbdb74b640be64262",
+        "192b10e7d4818c9116353a5d47e98036"
+      ]
+    },
+    {
+      "tema": "T08",
+      "termos": [
+        "mar",
+        "sol",
+        "lua",
+        "céu",
+        "luz",
+        "noite",
+        "rio",
+        "vento",
+        "azul",
+        "caminho"
+      ],
+      "letras_com_maior_peso": 231,
+      "ids_representativos": [
+        "db55d305e6ca9e3e57d17194f2c8a4bb",
+        "d4906719c4eb4c294055fa35c60a30da",
+        "fe5341287fb93c83ea828b176de528c1",
+        "68642c0f9601d92ebd1742ea9805295d",
+        "3741322db5d70241d07555117add4312"
+      ]
+    },
+    {
+      "tema": "T09",
+      "termos": [
+        "nós",
+        "dois",
+        "nós dois",
+        "depois",
+        "vezes",
+        "vez",
+        "história",
+        "três",
+        "nenhum",
+        "amor nós"
+      ],
+      "letras_com_maior_peso": 81,
+      "ids_representativos": [
+        "5988fb98467ec3a5973a6229eddab8a0",
+        "6ca743bc24a3cc8bcf2c7cc1029517e1",
+        "47f210b367d7868a9c8978395aa1cc56",
+        "c5e447bd238597e92d0e20a04ca5ff95",
+        "28055567ed1ac40ce456c0b733ca9d96"
+      ]
+    },
+    {
+      "tema": "T10",
+      "termos": [
+        "vem",
+        "vem vem",
+        "amor vem",
+        "dançar",
+        "dar",
+        "fogo",
+        "vem dançar",
+        "desce",
+        "bem",
+        "cima"
+      ],
+      "letras_com_maior_peso": 52,
+      "ids_representativos": [
+        "b4bbacfe9d3f2bfb461e5a13e719d873",
+        "766a23b7c2f24ecd1eaa4529f8fe8a6c",
+        "dce31e9c7069a30ab633c72d9cfbe31f",
+        "f9250b67ac1f74ce6f23653b1058c175",
+        "6dbea05c938f5360fc965a9e6e361b4a"
+      ]
+    },
+    {
+      "tema": "T11",
+      "termos": [
+        "samba",
+        "sambar",
+        "samba samba",
+        "povo",
+        "pandeiro",
+        "roda",
+        "tristeza",
+        "batucada",
+        "cantando",
+        "canto"
+      ],
+      "letras_com_maior_peso": 77,
+      "ids_representativos": [
+        "157ba4c114de127b5aa044f1b1e485a6",
+        "2b6168e433f92ee2d0003f35359ce5e6",
+        "f6fbe1f89210e51527c18da0d18c319b",
+        "846ffee6fd322791ff21e4c42876ace2",
+        "1f6df2ab1534970567cc2c61eb0e9019"
+      ]
+    },
+    {
+      "tema": "T12",
+      "termos": [
+        "amo",
+        "amo amo",
+        "dizer",
+        "dizer amo",
+        "amo quero",
+        "queria",
+        "demais",
+        "faz",
+        "queria dizer",
+        "amo demais"
+      ],
+      "letras_com_maior_peso": 40,
+      "ids_representativos": [
+        "8045c08c31363bb4c0063d557b9eb943",
+        "d4391d0c49522c85922de446e39f7305",
+        "6546693b54e88e7abecd236e5e4d21a8",
+        "10707d0e71a86281513ec2512fd52247",
+        "9495fdb52661af353e6b88f6c97e0dd8"
+      ]
+    }
+  ]
+}

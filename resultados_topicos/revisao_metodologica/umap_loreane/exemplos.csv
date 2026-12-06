@@ -1,0 +1,93 @@
+﻿topico;tipo;musica_id;titulo;artista;ano
+-1;sorteado;5d66895377361177f6f7723754942b49;No Cinema;Capital Inicial;1986
+-1;sorteado;688c9376697b081c40611ab7a7d4f562;Se Você Vai Aceitar;Iguinho e Lulinha;2022
+-1;sorteado;f64a87658a403b15f6efb99d226e4de2;Um bilhete pro seu Lua;Elba Ramalho;1988
+-1;sorteado;23211117e60f799e22486f238b88207b;Malandra;Japãozin;2022
+-1;sorteado;0f160792f0e09ee0b8ecc8c628ec5c23;Out Door/É Bom Demais;Só pra Contrariar;2002
+-1;sorteado;e6e754f1fc7ccf285966f362e8cd5ccb;Vou Botar Teu Nome Na Macumba;Zeca Pagodinho;1995
+-1;sorteado;a04e3df45a4e662a89497ba823de8df7;Gosto;Chitãozinho & Xororó;2006
+-1;sorteado;93e51759048f79e0782a81333fe17894;Última Chance;Unha Pintada;2017
+-1;sorteado;1cbe526a0b3cda5f66ef58eee5b71a16;Estou Apaixonado (Ao Vivo);Daniel;2003
+-1;sorteado;ac6fa48567640280ef53460ce521c91e;Desprezo;Alceu Valença;1991
+-1;sorteado;1fd492eed16aad5dda057c45bceaf0c7;Autonomia;Titãs;1985
+-1;sorteado;221c8ff1b6cfb265c7537afaab2a4932;Tô Na Solidão;Turma do Pagode;2003
+0;central;73478a48637433e2c4633e72db5ba09f;Você não serve pra mim;Marisa Monte;1992
+0;central;fce0fa59caefe22a93aab58746c8f9cf;Meu Presente É Você;Bruno & Marrone;2005
+0;central;932b7f3be93f72892fb0a1eaaa777bc8;Que Sofra Você;Wesley Safadão;2020
+0;sorteado;68c3f4eb9a63648ab7ff2f01949cdc6f;Por Um Segundo;Novo Som;2005
+0;sorteado;ca70f3df719d35d6ba8b3daa930fb532;Nêga;Tarcísio do Acordeon;2020
+0;sorteado;331a9f1de2fb4ba6bab3e05484d71e20;Meu Plano Falhou;Akatu;2022
+0;sorteado;51ed4c934d7a4c19ed147677745664a0;Autonomia;Zeca Baleiro;2006
+0;sorteado;80aded55d3cbc2c752cb86f58242636d;Me Balançou (Ao Vivo);Thiaguinho;2026
+1;central;363d40cacfb1a17c230399076eaaa89a;Lutar e vencer;Irmão Lázaro;2021
+1;central;66f7be91d223fea7eafc77687d6053f7;Sai de Mim;Irmão Lázaro;2015
+1;central;2f03fe8271b0ba30f9968c5096e76235;Marca da Promessa;Davi Sacer;2011
+1;sorteado;2ca50846d33dafbc520ca965a4378c3e;Janelas da Alma;Gisele Nascimento;2015
+1;sorteado;d0d36b0d12bcbc26c63b2f33bbfcedf2;LABAREDA;Jefferson & Suellen;2020
+1;sorteado;2f58b70e795e54ae34f867840d9c9228;Quando Deus Escolhe Alguém;Diante do Trono;2000
+1;sorteado;04c3f6167fd850f82f6641b88b1c2bb2;Diamante;Damares;2010
+1;sorteado;21f809aa1822a89e24ddc426286efc68;Santo;Aline Barros;2005
+2;central;e437eb8788b6d40f27797bab904bf7db;Desde Que o Samba É Samba;Elza Soares;1999
+2;central;3e45ad1b82a2eb7fd91478f47476a002;Na Baixa do Sapateiro/Samba da Minha Terra/Samba da Benção;Daniela Mercury;2011
+2;central;6d0b0bbc98ce6659f5b212d568cfa502;O Samba vem me chamar / Samba de coração;Grupo Revelação;2003
+2;sorteado;659a55ad9f54fb23f74adb23bc2697cc;E O Samba Sambou;Bruno Ribas;2018
+2;sorteado;6cd4f83ebdbe07b82df9d97b6d84f077;O Rei do Samba;Luiz Melodia;2007
+2;sorteado;77ae408409f47d62a1f77f3a2757644d;Toalha Da Saudade / Imitação / Hora Da Razão;Maria Bethânia;1971
+2;sorteado;75ca2b0b4b3fd4affb04416a8a13144c;Pagode 2 Arlindo's;Arlindo Cruz;2017
+2;sorteado;5ffe98bd8e9ad994fa52ff705f89df9c;Talarico Ladrao de Mulher;Zeca Pagodinho;1992
+3;central;6aefc50867344ae06cf285f7f232e583;Não Quero Despedida / Separação (feat. Mumuzinho) (Ao Vivo);Vou pro Sereno;2020
+3;central;625b0da14e8c0c3204857648e33c18f3;Canção do Publicano;Ministério Zoe;2017
+3;central;50a0690b9c93b78dddad91cbf2079cfe;Pra Que Negar;Alcione;1982
+3;sorteado;24a6a51d1c573afd4b547475094c9dd5;Porque chora a tarde;Milionário & José Rico;2003
+3;sorteado;45b9301649ff29258fdfc5d2294b3d8e;Sobrenatural / Eu Nunca Amei Assim Ao Vivo;Turma do Pagode;2017
+3;sorteado;9725278afb81381084943901f5840dbe;Que Mal Te Fiz Eu (Diz Me);Gusttavo Lima;2015
+3;sorteado;d801b383e0a9e62c014f6da707f82782;Nunca mais vou esquecer;Gian & Giovani;2000
+3;sorteado;67d1d12747b63d035c848a7ed483e7d9;Pingo de Dó;Hugo & Guilherme;2021
+4;central;1ebd1fe561b97748167aa0c8e3d15cd3;FIZ UMA COVA NA AREIA;Tião Carreiro & Pardinho;1975
+4;central;ef383c02ca927a167183980fc76efcf9;Sexy Yemanjá;Victor & Leo;2011
+4;central;f4d0a36a3633655bbe7fa7fe5e7ff135;Só foz do rio é que se ouvem os murmúros de todas as fontes / Memória das águas;Maria Bethânia;2006
+4;sorteado;509fc7e015b3ebdd1783e86fd2346a51;Santa Rosa;Xuxa;1995
+4;sorteado;8e7cc422496f18b9a42e2c38c54f8d0e;Sem Trânsito, Sem Avião;Victor & Leo;2008
+4;sorteado;071c602ed25882a67e27a8b68166936b;Solidao;Alceu Valença;1984
+4;sorteado;62edc6a79c453d1899973e643e847155;Aula de Geografia;Mastruz com Leite;1996
+4;sorteado;8c9b552cab1a1e0b9ff3b541e1008fe2;Essa moça ta differente;Chico Buarque;1988
+5;central;9ae36be7e72d202d7892cacaadd466e3;Vai Ter Piseiro;Deavele Santos;2022
+5;central;b62ee68f5884ec2f6bd70d7f6bef4047;Favela chegou;Ludmilla;2019
+5;central;fb892167f4b8a61a78ea4bf5f2555670;Já que o som não acabou;Geraldo Azevedo;2007
+5;sorteado;ecfcd04999dcd445f00df91cc475e6f1;Parabéns;Tim Maia;1987
+5;sorteado;33c4ffcd3f399f65f91caefb73ede58c;Baile do Cinga do 12;MC Gontijo;2020
+5;sorteado;717e2e29770b2ee00849aafb211b82f5;Malandra (Ao Vivo) (Ao Vivo);Wesley Safadão;2022
+5;sorteado;f0e5e044164183b5ff41dd69f5391bef;MAMA.CITA (hasta la vista);Luísa Sonza;2022
+5;sorteado;a6128087b2624ee6759b6b1f59e883e9;Ajoelha e Chora / Prá Lá de Bagdá / Mulher Boa;Grupo Tradição;2005
+6;central;f2995de80993d8883829cbc29c840194;Espírito Santo;Voz da Verdade;2017
+6;central;b6b170d9848963dc04ab44c9fecb7136;Calango do Calango;Zeca Baleiro;2014
+6;central;49f773f0b9ed471d00138470829cef40;Falei Tá Falado;Mayck & Lyan;2018
+6;sorteado;901ed859852b3f1d6f6cd1f02394bb69;Esquinas;Simone;1986
+6;sorteado;b6f72e743a21176ded88505cdf53c1fd;AMEIANOITE;Pabllo Vittar;2023
+6;sorteado;d761342ee1c7c798af9f920e1442834e;Nego doce;Margareth Menezes;2001
+6;sorteado;e2fbd696abb6ecaa76d123cf894637e7;Domingando (Ao Vivo);Thiaguinho;2019
+6;sorteado;d35dc8dc34e96199e2cf447fed10d9d2;Cada Macaco No Seu Galho;Caetano Veloso;1993
+7;central;3ec404afb52f929d2ed9fd25e8a44b14;Lua Vadia;Beth Carvalho;1982
+7;central;9e9579b1bb033a396151e88885018378;Minha Viola;Raul Seixas;1980
+7;central;dcd4a1ff8c9f45018534932f2c9fc70c;Cuidado Com A Minha Viola;Beth Carvalho;1977
+7;sorteado;4a9d8035cd12b54f96753056e7b6ebdc;Menino da porteira;Tião Carreiro & Pardinho;1994
+7;sorteado;a2708b00d5e92b4274016e165f6d81a8;Minha vida;Tião Carreiro & Pardinho;2014
+7;sorteado;1b93d25d782e7984b501bb6cb71522fd;Eu, Meu Deus e a Viola (Ao Vivo);Cezar & Paulinho;2011
+7;sorteado;10f7392e4a1cec24d2f207557a8b8d5a;Balakbak;Ivete Sangalo;2009
+7;sorteado;1d1de4c8779287b02a0c3b92c9855d2d;O Menino Da Porteira;Sérgio Reis;2000
+8;central;1997f4dd987cdcc819176043d733a119;Canarinho Prisioneiro;Chico Rey & Paraná;2002
+8;central;fd40c1b4dc774f8be9c09919d162f727;Saudade Da Minha Terra;Chitãozinho & Xororó;1998
+8;central;6388383a7d7409b4f84016342786d2db;Saudade Da Minha Terra;Edson & Hudson;2007
+8;sorteado;3d4b74440abe2ee7bd0daa59a8aa6c96;Baioque;Chico Buarque;2005
+8;sorteado;82ff387a7ef3d6aeeb188fefaa6aac46;Encantos da Natureza;Tião Carreiro & Pardinho;1996
+8;sorteado;6a05f160a144cf16f02535441020f721;Asa Branca / Hora do Adeus;Anastácia;2012
+8;sorteado;03f2e00c38f6efca86c9cad343101fc3;Saudade;Edson & Hudson;2003
+8;sorteado;1adfc4c1c9f8ab737f9426f749a97c56;Luar do Sertão;Zezé Di Camargo & Luciano;2005
+9;central;2db7cbbf7a624b0bf68afa4092cd7d38;ternura;Roberto Carlos;1977
+9;central;3011b785bfa2bfd5126fba9edffe779c;Meu Adeus;Sorriso Maroto;2009
+9;central;cb6d2413fd87577736443d2b199d5eab;Gostoso Sentimento / Nem é Bom Lembrar;Diego & Arnaldo;2018
+9;sorteado;384c88556de1baa4ac65342a3e0698b2;Palhas do Coqueiro;Raimundos;1994
+9;sorteado;dd4fd7a97b711df27b3618944737eb03;Vem, Meu Amor;Banda Eva;2021
+9;sorteado;1beb55133cacd7d453c2f723a429f17a;Hipnose - Ao Vivo;Israel & Rodolffo;2013
+9;sorteado;feeab6da56987df2bec219e9d1139915;Você Pensa Que Eu Me Apaixonei;Beth Carvalho;1980
+9;sorteado;28a16c6f869a2e8e3773d66002a42c2a;Tudo Bem;Simone;1989

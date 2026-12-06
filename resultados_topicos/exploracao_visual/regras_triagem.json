@@ -1,0 +1,5 @@
+{
+  "Criminalidade": "\\b(?:trafico de drogas|traficantes?|assalt(?:o|os|ante|antes|aram|ou)|sequestr(?:o|os|ador|adores|ou|aram)|latrocinio|fac[cç](?:ao|oes) criminosa[s]?|furt(?:o|os|aram|ou)|rebeliao no presidio|massacre do carandiru|presidiari[oa]s?|penitenciaria[s]?)\\b",
+  "Violência": "\\b(?:assassin(?:ato|atos|ou|aram|ad[oa]s?)|homicidios?|tiroteios?|chacinas?|esfaque(?:ou|ado|ada|aram)|espanc(?:ou|aram|ado|ada|amento)|estupros?|estupr(?:ou|aram|ad[oa]s?)|feminicidios?|agressao fisica|tiro[s]? de (?:fuzil|pistola|revolver)|(?:levou|tomou|deu|disparou) (?:um |dois |tres |varios )?tiros?|bala perdida|matou (?:a mulher|o marido|a esposa|a ex|o filho|a filha|o pai|a mae|o irmao|a irma))\\b",
+  "Conteúdo sexual": "\\b(?:fazer amor|fizemos amor|fez amor|transar|transamos|transou|transando|sexo (?:oral|anal|casual|selvagem)|fazer sexo|fazendo sexo|fizemos sexo|penetracao|orgia[s]?|orgasmo[s]?|masturba(?:cao|r|ndo)|sexual(?:mente)? excitad[oa]s?|cama (?:e|pra) (?:transar|fazer amor))\\b"
+}

@@ -68,6 +68,8 @@ def criar():
         Para verificar a influência da mudança de artistas, a tabela pareada compara apenas quem tem pelo menos três letras no primeiro e no último período do mesmo gênero. O diagnóstico é repetido sem os registros sinalizados na auditoria, mantendo o modelo temático fixo. Os artistas elegíveis podem mudar nesse recorte. Trate essas comparações como descritivas.
     """)
     add("code", """
+        import matplotlib.pyplot as plt
+
         series, pares = salvar_temas(SAIDA, registros, temas, pesos, ajuste)
         fig = grafico_temas(series, temas, SAIDA / "temas_por_periodo.png")
         plt.show()

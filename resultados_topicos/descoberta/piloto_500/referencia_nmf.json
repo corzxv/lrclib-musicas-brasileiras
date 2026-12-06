@@ -1,0 +1,289 @@
+{
+  "metodo": "TF-IDF + NMF",
+  "amostra": 500,
+  "parametros": {
+    "ajuste": 500,
+    "termos": 676,
+    "iteracoes_nmf": 324,
+    "limite_iteracoes_nmf": 400,
+    "sem_peso": 0
+  },
+  "topicos": [
+    {
+      "tema": "T01",
+      "termos": [
+        "amar",
+        "dar",
+        "sei",
+        "vez",
+        "voltar",
+        "agora",
+        "nunca",
+        "viver",
+        "sempre",
+        "olhar"
+      ],
+      "letras_com_maior_peso": 76,
+      "ids_representativos": [
+        "0779adab833c3db234be1cb9abc693e0",
+        "9df3c0768ce878d93451d31b9ce651f0",
+        "ac1ce3f553bc88dba4df23879d1dd8d1",
+        "01c64a7ea786edb0121a9eed29c6188f",
+        "d243ba2d6c28876d826e4d105170c14d"
+      ]
+    },
+    {
+      "tema": "T02",
+      "termos": [
+        "deus",
+        "senhor",
+        "jesus",
+        "és",
+        "aleluia",
+        "fé",
+        "cristo",
+        "glória",
+        "filho",
+        "céu"
+      ],
+      "letras_com_maior_peso": 50,
+      "ids_representativos": [
+        "0f0a72c979c361dc03b7cf835825df15",
+        "2f03fe8271b0ba30f9968c5096e76235",
+        "94b3d337a07219ab67f16ab5f42ae14a",
+        "bb8b175fa1680dad284efe677c520dbc",
+        "9f72f860c6ffa59b5bdc40a1d52fff80"
+      ]
+    },
+    {
+      "tema": "T03",
+      "termos": [
+        "cê",
+        "cama",
+        "boca",
+        "chama",
+        "casa",
+        "falou",
+        "pode",
+        "sabe",
+        "então",
+        "quer"
+      ],
+      "letras_com_maior_peso": 54,
+      "ids_representativos": [
+        "d717b32ddbc6068cb3c456508e0d07d6",
+        "8b4af854df2da54bacd0a3b536f8ebcf",
+        "7f585ef2b28d33d06032ef2f39df344f",
+        "83ab2f80f1c758a2670223914b3541d7",
+        "ec04d2e6d72b1c19498acaf70865847f"
+      ]
+    },
+    {
+      "tema": "T04",
+      "termos": [
+        "samba",
+        "sambar",
+        "povo",
+        "legal",
+        "cantar",
+        "violão",
+        "pois",
+        "cantando",
+        "grande",
+        "irmão"
+      ],
+      "letras_com_maior_peso": 20,
+      "ids_representativos": [
+        "846ffee6fd322791ff21e4c42876ace2",
+        "f6fbe1f89210e51527c18da0d18c319b",
+        "13f76ae1bf873fad87f21c93ecac7ecc",
+        "157ba4c114de127b5aa044f1b1e485a6",
+        "ca476462aa8dc9610c2d8c4a71edcf75"
+      ]
+    },
+    {
+      "tema": "T05",
+      "termos": [
+        "mulher",
+        "homem",
+        "dela",
+        "qualquer",
+        "beleza",
+        "vezes",
+        "dou",
+        "gosta",
+        "mundo",
+        "perto"
+      ],
+      "letras_com_maior_peso": 40,
+      "ids_representativos": [
+        "646d55df080ae1c6b81893efd7ced6b1",
+        "b9fdd429cf130f9c0b42f4b92d2b191f",
+        "a4839b69449c73879b1cef762850f499",
+        "9709ef5deec623b605990cbe065cfa85",
+        "e84e36a55e2c14946e4ba50badd15e02"
+      ]
+    },
+    {
+      "tema": "T06",
+      "termos": [
+        "nós",
+        "dois",
+        "nós dois",
+        "quanto",
+        "três",
+        "amor amor",
+        "noites",
+        "gente",
+        "pensa",
+        "depois"
+      ],
+      "letras_com_maior_peso": 28,
+      "ids_representativos": [
+        "5988fb98467ec3a5973a6229eddab8a0",
+        "0bb7bc943a0dd2e5af4d68e20009c3c9",
+        "6ca743bc24a3cc8bcf2c7cc1029517e1",
+        "66322d0a081459e14cae0a2712faa14f",
+        "b1299315233a69167d069588f39a5593"
+      ]
+    },
+    {
+      "tema": "T07",
+      "termos": [
+        "vem",
+        "vem vem",
+        "ver",
+        "cheia",
+        "céu",
+        "toma",
+        "chegou",
+        "bate",
+        "preta",
+        "venha"
+      ],
+      "letras_com_maior_peso": 25,
+      "ids_representativos": [
+        "f9250b67ac1f74ce6f23653b1058c175",
+        "dbf58c44770d29536f344636d2004d0a",
+        "467c6425c11040b2af50a644b8ba20b8",
+        "7bac67a00474ac8930a11bae1c252817",
+        "8aa0aba0bc4d532360d0038ad3ffeb99"
+      ]
+    },
+    {
+      "tema": "T08",
+      "termos": [
+        "bem",
+        "gente",
+        "mundo",
+        "vê",
+        "assim",
+        "dá",
+        "faz",
+        "melhor",
+        "chão",
+        "lado"
+      ],
+      "letras_com_maior_peso": 63,
+      "ids_representativos": [
+        "e0c4ff291e8be16a5cf7b536768f7245",
+        "7db359c9020b4635caaa0fecdc1611ef",
+        "f97bee36c270fdd668c456dd20570273",
+        "a08f70cc2d367e88dd43a2ae3e37164e",
+        "5277b60b13c9def45b6a2d7d4f19c0b1"
+      ]
+    },
+    {
+      "tema": "T09",
+      "termos": [
+        "dia",
+        "noite",
+        "sol",
+        "quis",
+        "pode",
+        "mar",
+        "ouvindo",
+        "som",
+        "pena",
+        "encontrei"
+      ],
+      "letras_com_maior_peso": 34,
+      "ids_representativos": [
+        "959d51e2dc518522570d628d493ae9a8",
+        "8b7cfcd38f43b5ff27b950d529271cd8",
+        "3f4200bca89447a57562d08c97e852f6",
+        "9afbc953f1e1c8b7d6ff36ab53869be2",
+        "c0bfa3eb2be4c0617704b187ab33aa6b"
+      ]
+    },
+    {
+      "tema": "T10",
+      "termos": [
+        "saudade",
+        "chora",
+        "dor",
+        "vida",
+        "embora",
+        "solidão",
+        "noite",
+        "olhos",
+        "peito",
+        "paixão"
+      ],
+      "letras_com_maior_peso": 46,
+      "ids_representativos": [
+        "09eda26288a6c9244f34bfe0c65399ef",
+        "ffd9e90f51f14702dbcdd1f2e2fe85da",
+        "8b5dc79282227d8d5bd6a34c8e662706",
+        "fec23a6d05f2c1aed3e73359b36c06c5",
+        "b84d072a3b17dd91b0e7db8c2ae04304"
+      ]
+    },
+    {
+      "tema": "T11",
+      "termos": [
+        "quero",
+        "amo",
+        "dizer",
+        "volta",
+        "demais",
+        "preciso",
+        "posso",
+        "ver",
+        "encontrar",
+        "sofrendo"
+      ],
+      "letras_com_maior_peso": 35,
+      "ids_representativos": [
+        "b469baca562a1a67438539197ee9b28a",
+        "e096d72d3b0bbc5f99101f3fb43b5031",
+        "8055ff1436195362a1fc886a427e7a19",
+        "3abeb91389c435d44048bb8b9b406550",
+        "c3a403d7086c03affee6f151394b2593"
+      ]
+    },
+    {
+      "tema": "T12",
+      "termos": [
+        "ficar",
+        "gostoso",
+        "jeito",
+        "fazer",
+        "gente",
+        "to",
+        "tempo",
+        "aguento",
+        "deixa",
+        "nesse"
+      ],
+      "letras_com_maior_peso": 29,
+      "ids_representativos": [
+        "50f9ff2ec032277b1c085402dd95f43e",
+        "6566a84f3c5a753f6abedf21320fbb17",
+        "17c54e3fa5f362ac12bccb9dbd0fb263",
+        "66a1ab81143bd34a95a22d81a392883a",
+        "2cd7f32bc5623591b5034f7556ab81fb"
+      ]
+    }
+  ]
+}

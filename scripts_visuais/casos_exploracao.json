@@ -1,0 +1,96 @@
+{
+  "integral": {
+    "0": [
+      "Vocabulário afetivo (amplo)",
+      "Os termos amor, quero, coração, gente e vida são frequentes. O grupo reúne romances, histórias sobre trabalho e outros assuntos. Sua curva descreve um agrupamento misto.",
+      "Sozinho · Caetano Veloso, 1998 | Construção · Chico Buarque, 1971"
+    ],
+    "1": [
+      "Fé e louvor",
+      "Oração, louvor e referências cristãs. A leitura revisada acrescentou 41 registros depois da checagem do texto.",
+      "Marca da Promessa · Davi Sacer, 2011 | Momento da Oração · Aline Barros, 2000"
+    ],
+    "2": [
+      "Afetos e memória",
+      "Saudade, perda e lembrança. Várias gravações de Meu Primeiro Amor aparecem bem próximas no núcleo.",
+      "Meu Primeiro Amor · Maria Bethânia, 1973 | Folhas Secas · Elis Regina, 1973"
+    ],
+    "4": [
+      "Paz e relações",
+      "O grupo mistura paz coletiva com canções de amor, perda e reconciliação. Várias versões de A Paz (Heal the World) influenciam o nome.",
+      "A Paz · Roupa Nova, 2007 | Faltando um Pedaço · Djavan, 1981"
+    ],
+    "5": [
+      "Estrada e saudade",
+      "Viagem, saudade de casa e de quem fica, caminhoneiros e boiadeiros. As proporções variam com poucos registros.",
+      "Poeira da Estrada · João Paulo & Daniel, 2011 | Sozinho na Estrada · Chitãozinho & Xororó, 1977"
+    ],
+    "6": [
+      "Futebol e torcida",
+      "Jogos, craques, clubes e torcida. A presença de medleys e versões pesa na curva.",
+      "Fio Maravilha · Jorge Ben Jor, 1972 | Geraldinos e Arquibaldos · Simone, 2009"
+    ],
+    "-1": [
+      "Ruído",
+      "Letras que ficaram fora dos grupos densos no ajuste principal. Entre elas há canções com assuntos bem reconhecíveis.",
+      "Evidências · Chitãozinho & Xororó, 1990 | Aquarela do Brasil · Ney Matogrosso, 1987"
+    ]
+  },
+  "exploratorio": {
+    "0": [
+      "Relações e amor",
+      "Amor, saudade e separação. Os exemplos do ensaio têm um foco afetivo mais específico do que o grupo amplo da análise integral.",
+      "Você Não Serve pra Mim · Marisa Monte, 1992 | Não Quero Dinheiro · Tim Maia, 1971"
+    ],
+    "1": [
+      "Oração e louvor",
+      "Fé e referências a Deus, pedidos e louvor. Textos com narrativas diferentes também podem compartilhar esse vocabulário.",
+      "Marca da Promessa · Davi Sacer, 2011 | Lutar e Vencer · Irmão Lázaro"
+    ],
+    "2": [
+      "Samba e roda",
+      "O samba é mencionado como assunto, prática e experiência coletiva. A contagem também inclui versões e medleys.",
+      "Desde Que o Samba É Samba · Caetano Veloso, 1993 | O Rei do Samba · Luiz Melodia"
+    ],
+    "3": [
+      "Despedidas e relações",
+      "Relações, despedidas e arrependimento entre temas diversos. O rótulo é uma hipótese de leitura dos exemplos.",
+      "Pra Que Negar · Alcione | Não Quero Despedida / Separação · Vou pro Sereno"
+    ],
+    "4": [
+      "Água e paisagens",
+      "Mar, rios, lua e imagens do ambiente. Elas aparecem tanto como cenário quanto como metáfora dentro de outros assuntos.",
+      "Memória das Águas · Maria Bethânia, 2007 | O Bêbado e a Equilibrista · Elis Regina, 1979"
+    ],
+    "5": [
+      "Dança e festa",
+      "Convites para dançar, refrões de festa e comandos de movimento. Há repertório de gêneros e épocas diferentes.",
+      "Vai Ter Piseiro · Deavele Santos, 2022 | Parabéns · Tim Maia, 1987"
+    ],
+    "6": [
+      "Refrões e vocalizações",
+      "Repetições e sílabas cantadas aproximam as letras. É um padrão textual com assuntos variados.",
+      "Mulheres de Atenas · Ney Matogrosso, 1976 | Cada Macaco no Seu Galho · Caetano Veloso"
+    ],
+    "7": [
+      "Viola e vida rural",
+      "Viola, campo e boiadeiros. Variações de uma mesma canção contribuem para alguns pontos próximos.",
+      "Menino da Porteira · Tião Carreiro & Pardinho, 1994 | Minha Viola · Raul Seixas"
+    ],
+    "8": [
+      "Saudade do sertão",
+      "Lembranças da terra natal, paisagem e deslocamento. Há versões diferentes de obras conhecidas.",
+      "Asa Branca · Elba Ramalho, 2002 | Luar do Sertão · Luiz Gonzaga e Milton Nascimento, 1981"
+    ],
+    "9": [
+      "Vocabulário afetivo (misto)",
+      "Palavras de amor, saudade e refrões repetidos aproximam temas diferentes. A contagem pequena pede leitura dos exemplos.",
+      "Ternura · Roberto Carlos | Meu Adeus · Sorriso Maroto"
+    ],
+    "-1": [
+      "Ruído no ensaio",
+      "Textos fora dos grupos quando o modelo usa até cinco versos limpos. Aqui o volume de ruído é maior e as curvas dos outros grupos cobrem só parte das letras.",
+      "Como Nossos Pais · Elis Regina, 1976 | Evidências · Chitãozinho & Xororó, 1990"
+    ]
+  }
+}

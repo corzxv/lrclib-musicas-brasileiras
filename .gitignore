@@ -14,3 +14,4 @@ diagnostico_titulos/*.json*
 *.sqlite3-shm
 .env
 .env.*
+/output/compartilhamento/
