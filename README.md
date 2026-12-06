@@ -10,8 +10,9 @@ do Kaggle. Cada registro corresponde a um par artista e título-base.
 
 | Material | O que contém |
 | --- | --- |
+| [Dashboard público](https://letras-brasileiras-1970-2026.felipemcordeiro21.chatgpt.site) | Abra no navegador para explorar mapas, séries, ruído e triagem, comparar recortes e baixar CSVs. |
 | [Apresentação editável](apresentacao/O_que_dizem_as_letras_brasileiras_1970_2026.pptx) | 120 slides com método, mapas por grupo, séries, exemplos e fontes externas. |
-| [Painel interativo](apresentacao/painel_topicos.html) | Baixe o HTML e abra no navegador com acesso à internet para escolher grupos e períodos. |
+| [Código do dashboard](apresentacao/dashboard/) | HTML, CSS, JavaScript e preparação dos dados agregados do painel publicado. |
 | [Relatório metodológico](output/pdf/Relatorio_metodologico_letras_1970_2026.pdf) | Preparação das letras, comparação de ajustes, revisão do ruído e interpretação das tendências. |
 | [Colab de reprodução](Reproduzir_Estudo_1970_2026_Colab.ipynb) | Recria os gráficos do recorte final usando as atribuições e os dados já calculados. |
 | [ZIP do estudo](materiais/estudo_letras_1970_2026.zip) | Código, instruções, atribuições, painel, GIFs e tabelas em um pacote para baixar. |

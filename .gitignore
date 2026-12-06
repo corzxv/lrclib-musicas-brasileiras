@@ -15,3 +15,4 @@ diagnostico_titulos/*.json*
 .env
 .env.*
 /output/compartilhamento/
+/sites/dashboard-letras/

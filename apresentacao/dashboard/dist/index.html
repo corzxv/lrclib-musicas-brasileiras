@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore os tópicos e sua evolução em 34.528 registros de músicas brasileiras entre 1970 e 2026.">
+  <meta name="theme-color" content="#12243c">
+  <title>Letras brasileiras · 1970–2026</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a href="#conteudo" class="skip">Ir para o conteúdo</a>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#panorama" aria-label="Letras brasileiras, panorama">
+        <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span>Letras<br><strong>brasileiras</strong></span>
+      </a>
+      <div class="nav-label">Explorar o estudo</div>
+      <nav aria-label="Seções do painel">
+        <a href="#panorama" data-nav="panorama"><i class="icon grid-icon" aria-hidden="true"></i>Panorama</a>
+        <a href="#atlas" data-nav="atlas"><i class="icon dots-icon" aria-hidden="true"></i>Atlas de tópicos</a>
+        <a href="#comparar" data-nav="comparar"><i class="icon chart-icon" aria-hidden="true"></i>Comparar séries</a>
+        <a href="#triagem" data-nav="triagem"><i class="icon search-icon" aria-hidden="true"></i>Triagem lexical</a>
+        <a href="#metodo" data-nav="metodo"><i class="icon file-icon" aria-hidden="true"></i>Método e fontes</a>
+      </nav>
+      <div class="sidebar-foot">
+        <strong>1970–2026</strong>
+        <span>Redes Neurais · UnB</span>
+      </div>
+    </aside>
+
+    <main id="conteudo">
+      <header class="topbar"><span>Pesquisa de Redes Neurais</span><span class="top-period">Brasil <b>1970–2026</b></span></header>
+      <section id="panorama" data-page>
+        <header class="hero">
+          <div>
+            <p class="eyebrow">Análise de letras · 1970–2026</p>
+            <h1>O que dizem as<br class="hero-break"> letras brasileiras</h1>
+            <p>Explore os assuntos das letras, onde eles aparecem no mapa e como mudam de participação ao longo do tempo.</p>
+          </div>
+          <div class="hero-wave" aria-hidden="true"></div>
+        </header>
+        <div class="metrics" aria-label="Dimensão da base">
+          <article class="metric"><span>Registros de músicas</span><strong>34.528</strong><small>Pares de artista e título-base</small></article>
+          <article class="metric"><span>Textos distintos</span><strong>29.376</strong><small>Após normalização de texto</small></article>
+          <article class="metric"><span>Artistas</span><strong>1.064</strong><small>Representados no acervo</small></article>
+          <article class="metric"><span>Grupos interpretados</span><strong>6 + 10</strong><small>Análise integral e ensaio</small></article>
+        </div>
+        <div class="overview-grid">
+          <article class="card">
+            <div class="card-header"><div><h2>Dança cresce, paisagens recuam</h2><p>Participação nos registros de cada faixa, no ensaio com versos.</p></div><a class="button secondary" href="#comparar">Abrir comparação</a></div>
+            <div id="story-legend" class="legend"></div>
+            <div class="chart" id="story" aria-label="Dança e festa e Água e paisagens por período"></div>
+          </article>
+          <article class="card story-summary"><h2>A mudança nas duas pontas</h2><p>1970–1979 e 2020–2026</p><div id="story-metrics"></div><small>A direção se mantém com MusicBrainz, textos distintos por faixa e janelas de sete anos.</small></article>
+        </div>
+        <div class="overview-grid last-grid">
+          <article class="card">
+            <div class="card-header"><div><h2>Cobertura da base</h2><p>Registros por faixa e origem do ano de catálogo.</p></div><label class="small-field"><span>Escala</span><select id="coverage-grain"><option value="period">Por faixa</option><option value="year">Por ano</option></select></label></div>
+            <div class="legend"><span><i style="--swatch:#117d70"></i>MusicBrainz</span><span><i style="--swatch:#d78849"></i>Kaggle</span></div>
+            <div class="chart compact" id="coverage" aria-label="Volume de registros do MusicBrainz e do Kaggle"></div>
+            <p class="chart-note">A última faixa cobre sete anos. Os anos descrevem lançamentos ou registros de catálogo.</p>
+          </article>
+          <article class="card">
+            <h2>Quanto ficou no ruído</h2><p>Letras sem atribuição estável a um grupo.</p><div id="noise-summary" class="noise-summary"></div>
+            <p class="chart-note">O ruído continua no denominador das taxas. A revisão de transcrição corresponde a 80 registros no integral.</p>
+            <button class="button secondary" id="see-noise">Explorar ruído no mapa</button>
+          </article>
+        </div>
+      </section>
+
+      <section id="atlas" data-page hidden>
+        <header class="page-title"><p class="eyebrow">Grupos e exemplos</p><h1>Atlas de tópicos</h1><p>Escolha um grupo para destacar seus pontos, ler exemplos e acompanhar a participação no tempo.</p></header>
+        <div class="toolbar">
+          <label>Rodada <select id="atlas-model"><option value="exploratorio">Ensaio com versos</option><option value="integral">Análise integral</option></select></label>
+          <label>Fonte do ano nas curvas <select id="atlas-source"><option value="all">Consolidada</option><option value="mb">MusicBrainz</option><option value="kg">Kaggle</option></select></label>
+        </div>
+        <div class="atlas-layout">
+          <aside class="card">
+            <h2>Grupos</h2><p>Clique para destacar no mapa.</p>
+            <div id="topic-list" class="topics"></div>
+          </aside>
+          <div class="stack">
+            <article class="card">
+              <div class="card-header"><div><h2 id="atlas-title"></h2><p id="atlas-description"></p></div><label class="check"><input id="map-context" type="checkbox" checked> Outros pontos</label></div>
+              <div id="atlas-stats" class="inline-stats" aria-live="polite"></div>
+              <div id="point-map" class="chart map-chart" aria-label="Mapa UMAP dos grupos"></div>
+              <p id="map-information" class="chart-note"></p>
+            </article>
+            <div class="atlas-bottom">
+              <article class="card"><h2>Participação no tempo</h2><p id="atlas-source-label"></p><div id="atlas-line" class="chart compact" aria-label="Série temporal do grupo selecionado"></div></article>
+              <article class="card"><h2>Músicas de exemplo</h2><div id="atlas-examples" class="examples"></div><button id="compare-current" class="button secondary">Comparar este grupo</button></article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="comparar" data-page hidden>
+        <header class="page-title"><p class="eyebrow">Evolução dos tópicos</p><h1>Comparar séries</h1><p>Alterne a fonte, selecione os grupos e troque a granularidade do gráfico.</p></header>
+        <div class="toolbar">
+          <label>Rodada <select id="compare-model"><option value="exploratorio">Ensaio com versos</option><option value="integral">Análise integral</option></select></label>
+          <label>Recorte <select id="compare-source"><option value="all">Consolidado</option><option value="mb">MusicBrainz</option><option value="kg">Kaggle</option><option value="text">Textos distintos por faixa</option></select></label>
+          <label>Tempo <select id="compare-grain"><option value="period">Por faixa</option><option value="year">Ano a ano</option><option value="rolling">Janela móvel de cinco anos</option></select></label>
+          <label>Medida <select id="compare-metric"><option value="share">Participação (%)</option><option value="sum">Contagem</option></select></label>
+        </div>
+        <article class="card">
+          <div class="card-header"><div><h2>Séries por grupo</h2><p>Selecione até quatro grupos. Passe pelo gráfico ou abra a tabela para ver os valores.</p></div><button class="button secondary" id="export-series">Baixar CSV</button></div>
+          <div id="compare-selections" class="chips" aria-label="Selecionar grupos"></div>
+          <div id="compare-legend" class="legend"></div>
+          <div id="compare-lines" class="chart" aria-label="Séries dos grupos escolhidos"></div>
+          <p id="compare-note" class="chart-note" aria-live="polite"></p>
+          <details><summary>Ver contagens e taxas</summary><div id="series-table" class="table-wrap"></div></details>
+        </article>
+        <article class="card rank-card">
+          <div class="card-header"><div><h2>As maiores mudanças</h2><p>Diferença de participação entre duas faixas, em pontos percentuais.</p></div><div class="rank-filters">
+            <label>Primeira faixa <select id="rank-start"></select></label>
+            <label>Segunda faixa <select id="rank-end"></select></label>
+          </div></div>
+          <div id="ranks" class="rank-grid" aria-live="polite"></div>
+        </article>
+      </section>
+
+      <section id="triagem" data-page hidden>
+        <header class="page-title"><p class="eyebrow">Expressões e leitura contextual</p><h1>Triagem lexical</h1><p>Veja como os marcadores de conteúdo sexual, criminalidade e violência aparecem no acervo.</p></header>
+        <article class="card">
+          <div class="card-header"><div><h2>Sinalizações por faixa</h2><p>Percentual de registros com expressões predefinidas.</p></div><label>Fonte do ano <select id="triage-source"><option value="all">Consolidada</option><option value="mb">MusicBrainz</option><option value="kg">Kaggle</option></select></label></div>
+          <div id="triage-summary" class="triage-buttons"></div>
+          <div id="triage-lines" class="chart" aria-label="Taxas de sinalização na triagem lexical"></div>
+          <p class="chart-note">O indicador conta marcadores. Uma mesma letra pode ser sinalizada em mais de uma categoria.</p>
+        </article>
+        <div class="overview-grid triage-detail">
+          <article class="card"><h2 id="audit-title">O que a leitura confirmou</h2><p id="audit-text"></p><div id="audit-table" class="table-wrap"></div></article>
+          <article class="card"><h2>Onde aparecem os sinais</h2><p>Atribuições dos sinalizados em todo o acervo.</p><label class="small-field">Rodada <select id="triage-model"><option value="integral">Análise integral</option><option value="exploratorio">Ensaio com versos</option></select></label><div id="triage-groups" class="ranking-mini"></div></article>
+        </div>
+      </section>
+
+      <section id="metodo" data-page hidden>
+        <header class="page-title"><p class="eyebrow">Como a pesquisa foi feita</p><h1>Método e fontes</h1><p>Da letra aos agrupamentos e às séries que sustentam a apresentação.</p></header>
+        <div class="pipeline">
+          <article><strong>Letras</strong><p>LRCLIB, com anos de catálogo do MusicBrainz e do Kaggle.</p></article>
+          <article><strong>Rede E5</strong><p>O encoder multilíngue representa cada entrada em 384 dimensões.</p></article>
+          <article><strong>UMAP + HDBSCAN</strong><p>Redução a cinco dimensões e agrupamento por densidade.</p></article>
+          <article><strong>Termos e exemplos</strong><p>c-TF-IDF e leitura ajudam a interpretar os temas e revisar o ruído.</p></article>
+        </div>
+        <div class="overview-grid method-grid">
+          <article class="card"><h2>O que as curvas medem</h2><p>Os resultados descrevem o catálogo de 34.528 registros. Cada curva usa todos os registros da faixa correspondente, inclusive o ruído. Os testes por fonte do ano e por textos distintos preservam as atribuições.</p><p>Para o mapa, uma segunda projeção UMAP mostra uma amostra em duas dimensões. A densidade visível depende da seleção dos pontos.</p><p>A metodologia foi adaptada da dissertação <em>JuriDiscovery</em>, de Loreane Evelyn Nazareth Brandizzi (UnB, 2026).</p></article>
+          <article class="card"><h2>Revisão do ruído</h2><p>Na análise integral, 41 registros do ruído foram reatribuídos a Fé e louvor após leitura. Ao fim, 12.331 ficaram no ruído e 80 foram separados para revisão de transcrição.</p><p>No ensaio com até cinco versos distintos, 27.246 ficaram no ruído. Os dez grupos detalham padrões de vocabulário que aparecem em parte do catálogo.</p><button id="see-integral-noise" class="button secondary">Abrir ruído da análise integral</button></article>
+        </div>
+        <article class="card context-card">
+          <div class="card-header"><div><h2>O Brasil no período</h2><p>Indicadores externos que contextualizam a discussão do estudo.</p></div><label>Indicador <select id="context-select"><option value="urban">Urbanização e população</option><option value="crime">Homicídios por 100 mil</option><option value="religion">Religião declarada</option></select></label></div>
+          <div id="context-legend" class="legend"></div><div id="context-chart" class="chart compact" aria-label="Série histórica da fonte selecionada"></div><p id="context-note" class="chart-note"></p>
+        </article>
+        <div class="overview-grid method-grid">
+          <article class="card"><h2>Escuta e circulação</h2><p>Os Barões da Pisadinha lideraram a escuta de artistas no Spotify Brasil em 2021. O grupo Dança e festa tem <em>Vai Ter Piseiro</em>, de Deavele Santos, como exemplo de letra do catálogo.</p><p>Na pesquisa internacional da IFPI de 2023, que incluiu o Brasil, a escuta média foi de 20,7 horas por semana. Os indicadores de escuta, população e homicídios contextualizam as curvas das letras.</p><div class="resource-list"><a href="https://newsroom.spotify.com/decade-in-brazil-portuguese/" target="_blank" rel="noopener">Spotify · Uma década no Brasil</a><a href="https://www.ifpi.org/ifpis-global-study-finds-were-listening-to-more-music-in-more-ways-than-ever/" target="_blank" rel="noopener">IFPI · Engaging with Music</a></div></article>
+          <article class="card"><h2>Materiais da pesquisa</h2><div class="resource-list"><a href="danca_e_paisagens.gif" target="_blank" rel="noopener">Animação · Dança e festa e Água e paisagens</a><a href="mapas_dos_topicos.gif" target="_blank" rel="noopener">Animação · Atlas de tópicos</a><a href="https://arxiv.org/abs/2203.05794" target="_blank" rel="noopener">Artigo · BERTopic</a><a href="https://huggingface.co/intfloat/multilingual-e5-small" target="_blank" rel="noopener">Modelo · Multilingual E5 Small</a><a href="https://github.com/corzxv/lrclib-musicas-brasileiras" target="_blank" rel="noopener">Repositório da equipe · acesso restrito</a></div></article>
+        </div>
+      </section>
+      <footer>Universidade de Brasília · Redes Neurais</footer>
+    </main>
+  </div>
+</body>
+</html>
