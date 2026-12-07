@@ -81,6 +81,8 @@ def build():
     (SITE / "dist/data.js").write_text(f"window.LETRAS_DATA = {serialized};\n", encoding="utf-8")
     for gif in ("danca_e_paisagens.gif", "mapas_dos_topicos.gif"):
         copyfile(FIGURES / gif, SITE / "dist" / gif)
+    copyfile(ROOT / "output/pdf/Relatorio_metodologico_letras_1970_2026.pdf", SITE / "dist/relatorio-metodologico.pdf")
+    copyfile(ROOT / "apresentacao/O_que_dizem_as_letras_brasileiras_1970_2026.pptx", SITE / "dist/apresentacao-1970-2026.pptx")
 
 
 if __name__ == "__main__":

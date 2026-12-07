@@ -10,7 +10,7 @@ do Kaggle. Cada registro corresponde a um par artista e título-base.
 
 | Material | O que contém |
 | --- | --- |
-| [Dashboard público](https://letras-brasileiras-1970-2026.felipemcordeiro21.chatgpt.site) | Abra no navegador para explorar mapas, séries, ruído e triagem, comparar recortes e baixar CSVs. |
+| [Dashboard público](https://letras-brasileiras-1970-2026.felipemcordeiro21.chatgpt.site) | Explore os achados, busque músicas no mapa, compare temas e fontes, veja Música e Sociedade e baixe os materiais. |
 | [Apresentação editável](apresentacao/O_que_dizem_as_letras_brasileiras_1970_2026.pptx) | 120 slides com método, mapas por grupo, séries, exemplos e fontes externas. |
 | [Código do dashboard](apresentacao/dashboard/) | HTML, CSS, JavaScript e preparação dos dados agregados do painel publicado. |
 | [Relatório metodológico](output/pdf/Relatorio_metodologico_letras_1970_2026.pdf) | Preparação das letras, comparação de ajustes, revisão do ruído e interpretação das tendências. |

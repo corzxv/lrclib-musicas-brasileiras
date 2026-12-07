@@ -14,12 +14,24 @@
   const periods = ["1970–79","1980–89","1990–99","2000–09","2010–19","2020–26"];
   const colors = ["#117d70","#2d60a8","#a94f30","#7546a0"];
   const sources = {all:"Consolidada",mb:"MusicBrainz",kg:"Kaggle",text:"Textos distintos por faixa"};
+  const sourceName = source => ({all:"Todas as fontes",text:"Letras distintas por faixa",compare:"Todas as fontes e MusicBrainz"}[source] ?? sources[source]);
   const triColors = {"Conteúdo sexual":"#117d70","Violência":"#a94f30","Criminalidade":"#2d60a8"};
   const categories = Object.keys(triColors);
-  const state = {atlas:"5", model:"exploratorio", compare:new Set(["5","4"]), triage:"Conteúdo sexual"};
+  const presets = {
+    "dance-water":{model:"exploratorio",topics:["5","4"],source:"all"},
+    "love-farewells":{model:"exploratorio",topics:["0","3"],source:"all"},
+    "dance-samba":{model:"exploratorio",topics:["5","2"],source:"all"},
+    "faith-sources":{model:"integral",topics:["1"],source:"compare"}
+  };
+  const state = {atlas:"5", point:null, compare:new Set(["5","4"]), triage:"Conteúdo sexual", society:"urban"};
   const plots = new Map();
   const getGroups = mode => data.rodadas[mode].grupos;
   const ids = mode => Object.keys(getGroups(mode)).sort((a,b) => a >= 0 && b >= 0 ? a-b : b-a);
+  for (const mode of Object.keys(data.rodadas)) {
+    const group = getGroups(mode)["-1"];
+    group.nome = "Letras sem grupo";
+    group.descricao = "O programa teve dificuldade de associar essas letras a um dos grupos. Elas continuam na contagem do acervo.";
+  }
   const range = (start, end) => Array.from({length:end-start}, (_,i) => start+i);
   const periodBuckets = data.decadas.map((start,i) => ({label:periods[i], years:range(start-1970, Math.min(start-1960,57))}));
   const table = (target, head, rows) => {
@@ -200,11 +212,18 @@
     const lines = ["5","4"].map((id,i)=>groupLine("exploratorio",id,"all","period",colors[i]));
     drawLines("story",lines);
     labelLegend($("story-legend"),lines);
-    $("story-metrics").innerHTML=lines.map(s=>{
+    const cards=[
+      ["Dança e festa quase quadruplicou",lines[0].rows[0].value,lines[0].rows.at(-1).value,"A maior alta na análise de até cinco versos.",colors[0]],
+      ["Água e paisagens perdeu espaço",lines[1].rows[0].value,lines[1].rows.at(-1).value,"A participação caiu de uma faixa para a seguinte.",colors[1]],
+      ["Mais expressões ligadas a sexo",...([data.triagem["Conteúdo sexual"].series.Consolidada[0],data.triagem["Conteúdo sexual"].series.Consolidada.at(-1)].map(([,count,total])=>share(count,total))),"Na busca por palavras e expressões.",colors[2]]
+    ];
+    $("headline-findings").innerHTML=cards.map(([label,a,b,description,color])=>'<article class="finding" style="--finding-color:'+color+'"><h2>'+esc(label)+'</h2><strong>'+pct(a)+' <span>a</span> '+pct(b)+'</strong><small>'+esc(description)+'</small></article>').join("");
+    const faith = ["all","mb"].map((source,i)=>({name:sourceName(source),color:colors[i],rows:getSeries("integral","1",source)}));
+    $("story-metrics").innerHTML=faith.map(s=>{
       const a=s.rows[0], b=s.rows.at(-1);
       return '<div class="story-row" style="--story-color:'+s.color+'"><span>'+esc(s.name)+'</span><strong>'+pct(a.value)+' a '+pct(b.value)+'</strong><small>'+pp(b.value-a.value)+'</small></div>';
     }).join("");
-    $("noise-summary").innerHTML=[["Análise integral",12331,colors[0]],["Ensaio com versos",27246,colors[1]]].map(([name,count,color])=>{
+    $("noise-summary").innerHTML=[["Letra inteira",12331,colors[0]],["Até cinco versos",27246,colors[1]]].map(([name,count,color])=>{
       const rate=share(count,34528);
       return '<div class="noise-row"><header><span>'+name+'</span><strong>'+pct(rate)+'</strong></header><div class="track" aria-hidden="true"><i style="width:'+rate+'%;--bar:'+color+'"></i></div><small>'+n(count)+' registros</small></div>';
     }).join("");
@@ -236,16 +255,63 @@
         const main = batch===selected;
         ctx.fillStyle = main ? "#117d70" : "#9cabb8";
         ctx.globalAlpha = main ? .82 : .33;
-        for(const [x,y,id,title,artist,year] of batch) {
-          const cx=fx(x),cy=fy(y);
+        for(const point of batch) {
+          const [x,y,id,title,artist,year]=point, cx=fx(x),cy=fy(y);
           ctx.beginPath(); ctx.arc(cx,cy,main?3.1:2.15,0,Math.PI*2);ctx.fill();
+          if (point===state.point) {
+            ctx.save();ctx.globalAlpha=1;ctx.strokeStyle="#ae4a32";ctx.lineWidth=2;
+            ctx.beginPath();ctx.arc(cx,cy,8,0,Math.PI*2);ctx.stroke();ctx.restore();
+          }
           points.push({x:cx,y:cy,text:[title,artist+" · "+year, model.grupos[id]?.nome??"Revisão de transcrição"].join("\n")});
         }
       }
       ctx.globalAlpha=1;
       return points.reverse();
     });
-    $("map-information").textContent=n(selected.length)+" pontos em destaque na amostra · Eixos UMAP 1 e UMAP 2. A fonte escolhida altera a curva.";
+    $("map-other-legend").hidden=!context;
+    $("map-information").textContent=n(selected.length)+" letras do grupo aparecem neste mapa. Pontos próximos tendem a representar letras parecidas.";
+  }
+
+  const searchText = value => value.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase();
+  function atlasSearch() {
+    const query=searchText($("atlas-search").value.trim());
+    const results=$("search-results");
+    results.hidden=query.length<2;
+    if (results.hidden) return;
+    const terms=query.split(/\s+/);
+    const points=data.rodadas[$("atlas-model").value].amostra;
+    const found=points.flatMap((point,i)=>terms.every(term=>searchText(point[3]+" "+point[4]).includes(term))?[i]:[]);
+    $("search-status").textContent=found.length
+      ? n(found.length)+" resultado"+(found.length===1?"":"s")+" na amostra"+(found.length>7?" · mostrando os primeiros 7":"")
+      : "Nenhuma música desta amostra corresponde à busca.";
+    $("search-options").innerHTML=found.slice(0,7).map(i=>{
+      const p=points[i];
+      return '<li><button type="button" data-point="'+i+'"><strong>'+esc(p[3])+'</strong><span>'+esc(p[4])+' · '+p[5]+'</span></button></li>';
+    }).join("");
+  }
+
+  function mapExample() {
+    plot("map-demo",(ctx,w,h)=>{
+      const anchors=[[.25,.46,"#117d70"],[.74,.33,"#be7e36"],[.58,.7,"#426ea8"]];
+      anchors.forEach(([ax,ay,color],j)=>{
+        for(let k=0;k<14;k++){
+          const angle=(k+1)*2.4, radius=Math.sqrt(k/13);
+          ctx.fillStyle=color;ctx.globalAlpha=.68;
+          ctx.beginPath();ctx.arc(w*(ax+Math.cos(angle)*.11*radius),h*(ay+Math.sin(angle+j)*.18*radius),4.5,0,Math.PI*2);ctx.fill();
+        }
+      });
+      ctx.fillStyle="#a2aeb9";ctx.globalAlpha=.54;
+      for(let k=0;k<19;k++){
+        ctx.beginPath();ctx.arc(w*(.08+((k*43)%89)/108),h*(.15+((k*59)%83)/116),3.2,0,Math.PI*2);ctx.fill();
+      }
+      ctx.globalAlpha=1;
+      ctx.strokeStyle=anchors[0][2];ctx.lineWidth=2;
+      ctx.beginPath();ctx.arc(w*.25,h*.46,10,0,Math.PI*2);ctx.stroke();
+      stroke(ctx,w*.25+8,h*.46-7,w*.38,h*.23,"#526677");
+      stroke(ctx,w*.38,h*.23,w*.47,h*.23,"#526677");
+      ctx.fillStyle="#213549";ctx.textAlign="left";ctx.textBaseline="middle";
+      ctx.fillText("Uma letra",w*.49,h*.23);
+    });
   }
 
   function atlas() {
@@ -262,7 +328,10 @@
       const [title,...labels]=example.split(" · ");
       return "<div><strong>"+esc(title)+"</strong><span>"+esc(labels.join(" · "))+"</span></div>";
     }).join("") : "<p>Categoria mantida para revisão das transcrições.</p>";
-    $("atlas-source-label").textContent=sources[source]+" · todos os registros da faixa no denominador.";
+    $("atlas-source-label").textContent=sourceName(source)+" · porcentagem sobre o total de registros da faixa.";
+    const point = $("map-selected-song");
+    point.hidden=!state.point;
+    if (state.point) point.textContent=state.point[3]+" · "+state.point[4]+" ("+state.point[5]+")";
     drawLines("atlas-line",[groupLine(mode,state.atlas,source,"period",colors[0])]);
     drawMap(mode,state.atlas);
   }
@@ -270,6 +339,9 @@
   function openAtlas(mode,id) {
     $("atlas-model").value=mode;
     state.atlas=id;
+    state.point=null;
+    $("atlas-search").value="";
+    $("search-results").hidden=true;
     if (current()==="atlas") atlas();
     else location.hash="atlas";
   }
@@ -280,21 +352,49 @@
     style.disabled=source==="text";
     const grain=style.value;
     const group=getGroups(mode);
+    const limit=source==="compare"?2:4;
+    state.compare=new Set([...state.compare].slice(0,limit));
     const chosen=[...state.compare];
-    $("compare-selections").innerHTML=ids(mode).map(id=>'<button type="button" class="chip" data-compare="'+id+'" aria-pressed="'+state.compare.has(id)+'" '+(!state.compare.has(id)&&chosen.length>=4?"disabled":"")+'>'+esc(group[id].nome)+'</button>').join("");
-    const series=chosen.map((id,i)=>groupLine(mode,id,source,grain,colors[i],metric));
+    $("compare-selections").innerHTML=ids(mode).map(id=>'<button type="button" class="chip" data-compare="'+id+'" aria-pressed="'+state.compare.has(id)+'" '+(!state.compare.has(id)&&chosen.length>=limit?"disabled":"")+'>'+esc(group[id].nome)+'</button>').join("");
+    const series=compareLines(mode,source,grain,metric);
+    document.querySelectorAll(".preset").forEach(button=>{
+      const preset=presets[button.dataset.preset];
+      button.setAttribute("aria-pressed",String(preset.model===mode&&preset.source===source&&grain==="period"&&metric==="share"&&preset.topics.length===chosen.length&&preset.topics.every(id=>state.compare.has(id))));
+    });
     labelLegend($("compare-legend"),series);
     drawLines("compare-lines",series,{metric});
     $("compare-note").textContent = (grain==="rolling"?"Cada ponto soma as contagens dos cinco anos encerrados no ano indicado. ":"") +
       (source==="kg"?"O Kaggle não fornece anos para as três primeiras faixas deste acervo. ":"") +
-      (source==="text"?"Cada faixa usa as contagens de textos distintos da rodada.":"Cada faixa inclui o ruído no denominador.");
+      (source==="compare"?"Escolha até dois temas para ver as duas fontes. O ranking abaixo usa todas as fontes. ":"") +
+      (source==="text"?"Cada faixa usa as contagens de letras distintas dessa análise.":"O total de cada faixa inclui as letras sem grupo.");
     table($("series-table"),["Grupo","Faixa","No grupo","Total na faixa","Participação"],series.flatMap(s=>s.rows.map(r=>[s.name,r.label,r.total?n(r.count):"—",r.total?n(r.total):"—",pct(r.value)])));
     ranks();
   }
 
+  function compareLines(mode,source,grain,metric) {
+    return [...state.compare].flatMap((id,i)=>{
+      if (source!=="compare") return [{...groupLine(mode,id,source,grain,colors[i],metric),origin:source}];
+      return ["all","mb"].map((origin,j)=>{
+        const line=groupLine(mode,id,origin,grain,colors[i*2+j],metric);
+        return {...line,name:line.name+" · "+sourceName(origin),origin};
+      });
+    });
+  }
+
+  function selectPreset(id) {
+    const preset=presets[id];
+    $("compare-model").value=preset.model;
+    $("compare-source").value=preset.source;
+    $("compare-grain").value="period";
+    $("compare-metric").value="share";
+    state.compare=new Set(preset.topics);
+    if (current()==="comparar") compare();
+    else location.hash="comparar";
+  }
+
   function ranks() {
     const start=Number($("rank-start").value),end=Number($("rank-end").value);
-    const mode=$("compare-model").value, source=$("compare-source").value;
+    const mode=$("compare-model").value, source=$("compare-source").value==="compare"?"all":$("compare-source").value;
     const items=ids(mode).filter(id=>Number(id)>=0).flatMap(id=>{
       const s=getSeries(mode,id,source),a=s[start]?.value,b=s[end]?.value;
       return Number.isFinite(a)&&Number.isFinite(b)?[{id,name:getGroups(mode)[id].nome,value:b-a}]:[];
@@ -312,10 +412,9 @@
     const mode=$("compare-model").value, source=$("compare-source").value, grain=$("compare-grain").value;
     const quot = value => '"'+String(value??"").replaceAll('"','""')+'"';
     const rows=[["grupo","faixa","registros_no_grupo","denominador","percentual","recorte"]];
-    for (const id of state.compare) {
-      const name=getGroups(mode)[id].nome;
-      for (const row of getSeries(mode,id,source,grain)) {
-        rows.push([name,row.label,row.total?row.count:"",row.total||"",row.value===null?"":decimal.format(row.value),sources[source]]);
+    for (const line of compareLines(mode,source,grain,$("compare-metric").value)) {
+      for (const row of line.rows) {
+        rows.push([line.name,row.label,row.total?row.count:"",row.total||"",row.value===null?"":decimal.format(row.value),sourceName(line.origin)]);
       }
     }
     const file=new Blob(["\uFEFF",rows.map(row=>row.map(quot).join(";")).join("\r\n")],{type:"text/csv;charset=utf-8"});
@@ -336,6 +435,7 @@
       return {name:category,color:triColors[category],rows};
     });
     $("triage-summary").innerHTML=series.map(s=>'<button data-category="'+esc(s.name)+'" aria-pressed="'+(s.name===state.triage)+'"><span>'+esc(s.name)+'</span><strong>'+pct(s.rows.find(r=>r.total)?.y)+' a '+pct(s.rows.at(-1).y)+'</strong></button>').join("");
+    labelLegend($("triage-legend"),series);
     drawLines("triage-lines",series,{highlight:triColors[state.triage]});
     const review=data.triagem[state.triage].revisao;
     const descriptions={
@@ -356,21 +456,74 @@
   }
 
   const contextCharts = {
-    urban:{years:[1970,1980,1991,2000,2010,2022],values:[["Grau de urbanização",colors[0],[55.92,67.59,75.59,81.25,84.36,87.41]]],note:"População residente · 93,1 milhões em 1970 e 203,1 milhões em 2022.",source:"IBGE · Censo Demográfico",url:"https://www.ibge.gov.br/biblioteca/visualizacao/livros/liv102138.pdf#page=97"},
-    crime:{years:range(2014,2025),unit:" /100 mil",values:[["Registrados",colors[1],[30.2,29.3,30.8,32.1,28.2,22,23.9,22.8,22.1,21.7,20.1]],["Estimados",colors[2],[32,31.1,32.7,33.8,30.7,25.5,26.6,25.3,24.9,23.5,23.4]]],note:"Homicídios por 100 mil habitantes. O indicador cobre violência letal.",source:"Ipea e FBSP · Atlas da Violência 2026",url:"https://repositorio.ipea.gov.br/entities/publication/9ab87dfc-33eb-4ac2-8a54-f4f1543dabbc"},
-    religion:{years:[2010,2022],values:[["População evangélica no Brasil",colors[0],[21.7,26.9]]],note:"Pessoas de 10 anos ou mais, por religião declarada. No Distrito Federal, o percentual de 2022 foi 29,2%.",source:"IBGE · Censo Demográfico 2022",url:"https://agenciadenoticias.ibge.gov.br/media/com_mediaibge/arquivos/3f1708b5d315aca50d5a7d8764469c45.pdf#page=9"}
+    urban:{
+      title:"Um país mais urbano",
+      description:"A parcela da população em áreas urbanas cresceu entre os censos de 1970 e 2022.",
+      years:[1970,1980,1991,2000,2010,2022],values:[["População em áreas urbanas",colors[0],[55.92,67.59,75.59,81.25,84.36,87.41]]],
+      note:"A população residente passou de 93,1 milhões em 1970 a 203,1 milhões em 2022.",
+      links:[["IBGE · Censo Demográfico 2022", "https://www.ibge.gov.br/biblioteca/visualizacao/livros/liv102138.pdf#page=97"]],
+      hookTitle:"Menos água e paisagens",hook:"A participação desse grupo recuou de 3,98% a 0,92% entre as faixas de ponta. Vale explorar como mudaram as imagens usadas nas letras.",preset:"dance-water",action:"Comparar Dança e paisagens"
+    },
+    streaming:{
+      title:"O peso do digital na música gravada",
+      description:"A receita mostra o alcance comercial da distribuição digital no mercado fonográfico do Brasil em 2025.",
+      metrics:[["R$ 3,96 bi","Receita total do setor em 2025"],["R$ 3,4 bi","Receita digital em 2025"],["+13,2%","Receita digital em relação a 2024"]],
+      note:"Os valores se referem ao mercado fonográfico. As curvas das letras dão o mesmo peso a cada registro do acervo.",
+      links:[["Pró-Música Brasil · reportagem da Agência Brasil sobre 2025","https://www.cnnbrasil.com.br/economia/money/mercado/mercado-fonografico-brasileiro-atinge-r-39-bi-de-faturamento-em-2025/"],["Spotify · Uma década no Brasil","https://newsroom.spotify.com/decade-in-brazil-portuguese/"]],
+      hookTitle:"Dança e festa no acervo",hook:"Vai Ter Piseiro, de Deavele Santos, é um exemplo do grupo. Em 2021, Os Barões da Pisadinha foram os artistas mais ouvidos no Spotify Brasil.",preset:"dance-samba",action:"Comparar Dança e samba"
+    },
+    religion:{
+      title:"Religião declarada no Censo",
+      description:"Veja a participação de evangélicos na população brasileira de 10 anos ou mais.",
+      years:[2010,2022],values:[["População evangélica no Brasil",colors[0],[21.7,26.9]]],
+      note:"No Distrito Federal, o percentual em 2022 foi 29,2%.",
+      links:[["IBGE · Censo Demográfico 2022","https://agenciadenoticias.ibge.gov.br/media/com_mediaibge/arquivos/3f1708b5d315aca50d5a7d8764469c45.pdf#page=9"]],
+      hookTitle:"A fonte do ano muda a curva de Fé e louvor",hook:"A proporção sobe quando usamos todas as datas do acervo e recua quando usamos só o MusicBrainz. O Censo mede religião declarada pela população.",preset:"faith-sources",action:"Comparar Fé e louvor por fonte"
+    },
+    crime:{
+      title:"Homicídios registrados e estimados",
+      description:"Taxas do Atlas da Violência para o Brasil, por 100 mil habitantes, de 2014 a 2024.",
+      years:range(2014,2025),unit:" /100 mil",values:[["Registrados",colors[1],[30.2,29.3,30.8,32.1,28.2,22,23.9,22.8,22.1,21.7,20.1]],["Estimados",colors[2],[32,31.1,32.7,33.8,30.7,25.5,26.6,25.3,24.9,23.5,23.4]]],
+      note:"O Atlas mede mortes por violência letal. As estimativas incluem parte das mortes violentas registradas com causa indeterminada.",
+      links:[["Ipea e FBSP · Atlas da Violência 2026","https://repositorio.ipea.gov.br/entities/publication/9ab87dfc-33eb-4ac2-8a54-f4f1543dabbc"]],
+      hookTitle:"Violência nas letras",hook:"A busca encontrou expressões ligadas à violência, mas também deixou passar exemplos conhecidos. A evolução do tema ficou inconclusiva no acervo.",category:"Violência",action:"Ver o que a busca encontrou"
+    },
+    listening:{
+      title:"Como as pessoas ouvem música",
+      description:"A pesquisa internacional da IFPI de 2023 incluiu participantes do Brasil.",
+      metrics:[["20,7 h","Média semanal de escuta na pesquisa"],["73%","Relataram uso de streaming de áudio licenciado"]],
+      note:"Os números resumem o conjunto dos mercados pesquisados.",
+      links:[["IFPI · Engaging with Music 2023","https://www.ifpi.org/ifpis-global-study-finds-were-listening-to-more-music-in-more-ways-than-ever/"]],
+      hookTitle:"Como o repertório muda",hook:"Os temas do acervo revelam o que aparece nas letras disponíveis. A pesquisa de hábitos ajuda a perguntar como esse repertório circula entre ouvintes.",preset:"love-farewells",action:"Comparar Amor e despedidas"
+    }
   };
+
   function context() {
-    const chart = contextCharts[$("context-select").value];
-    const series=chart.values.map(([name,color,values])=>({
-      name,color,rows:chart.years.map((year,i)=>({label:String(year), y:values[i]}))
-    }));
-    labelLegend($("context-legend"),series);
-    drawLines("context-chart",series,{positions:chart.years,unit:chart.unit});
-    $("context-note").innerHTML=esc(chart.note)+' <a href="'+chart.url+'" target="_blank" rel="noopener">'+esc(chart.source)+'</a>';
+    const chart=contextCharts[state.society];
+    document.querySelectorAll("[data-context]").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.context===state.society)));
+    $("context-title").textContent=chart.title;
+    $("context-description").textContent=chart.description;
+    $("context-legend").hidden=!chart.values;
+    $("context-chart").hidden=!chart.values;
+    $("context-metrics").hidden=!chart.metrics;
+    if (chart.values) {
+      const series=chart.values.map(([name,color,values])=>({
+        name,color,rows:chart.years.map((year,i)=>({label:String(year), y:values[i]}))
+      }));
+      labelLegend($("context-legend"),series);
+      drawLines("context-chart",series,{positions:chart.years,unit:chart.unit});
+    } else {
+      $("context-metrics").innerHTML=chart.metrics.map(([value,label])=>'<article class="metric"><strong>'+esc(value)+'</strong><span>'+esc(label)+'</span></article>').join("");
+    }
+    $("context-note").textContent=chart.note;
+    $("context-sources").innerHTML=chart.links.map(([label,url])=>'<a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(label)+'</a>').join("");
+    $("society-hook-title").textContent=chart.hookTitle;
+    $("society-hook").textContent=chart.hook;
+    $("society-action").textContent=chart.action;
+    $("society-action").href=chart.category?"#triagem":"#comparar";
   }
 
-  const pages={panorama:overview,atlas,comparar:compare,triagem:triage,metodo:context};
+  const pages={panorama:overview,atlas,comparar:compare,triagem:triage,sociedade:context,metodo:()=>{}};
   function current() {
     const name=location.hash.slice(1);
     return Object.hasOwn(pages,name)?name:"panorama";
@@ -389,17 +542,35 @@
   for(const [id,action] of [
     ["coverage-grain",drawCoverage],["atlas-source",atlas],["map-context",atlas],["compare-source",compare],
     ["compare-grain",compare],["compare-metric",compare],["rank-start",ranks],["rank-end",ranks],
-    ["triage-source",triage],["triage-model",triage],["context-select",context]
+    ["triage-source",triage],["triage-model",triage]
   ]) $(id).addEventListener("change",action);
-  $("atlas-model").addEventListener("change",() => { state.atlas=$("atlas-model").value==="integral"?"0":"5"; atlas(); });
-  $("topic-list").addEventListener("click",event=>{const t=event.target.closest("[data-topic]");if(t){state.atlas=t.dataset.topic;atlas();$("topic-list").querySelector('[data-topic="'+state.atlas+'"]').focus({preventScroll:true});}});
+  $("atlas-model").addEventListener("change",() => { state.atlas=$("atlas-model").value==="integral"?"0":"5";state.point=null;atlas();atlasSearch(); });
+  $("topic-list").addEventListener("click",event=>{const t=event.target.closest("[data-topic]");if(t){state.atlas=t.dataset.topic;state.point=null;atlas();$("topic-list").querySelector('[data-topic="'+state.atlas+'"]').focus({preventScroll:true});}});
+  $("atlas-search").addEventListener("input",atlasSearch);
+  $("atlas-search").addEventListener("keydown",event=>{if(event.key==="Escape")$("search-results").hidden=true;});
+  $("search-options").addEventListener("click",event=>{
+    const item=event.target.closest("[data-point]");
+    if(!item) return;
+    state.point=data.rodadas[$("atlas-model").value].amostra[Number(item.dataset.point)];
+    state.atlas=state.point[2];
+    $("atlas-search").value=state.point[3];
+    $("search-results").hidden=true;
+    atlas();
+    $("atlas-search").focus({preventScroll:true});
+  });
+  $("map-guide").addEventListener("toggle",()=>{if($("map-guide").open)mapExample();});
+  document.addEventListener("click",event=>{
+    const button=event.target.closest("[data-preset]");
+    if(button)selectPreset(button.dataset.preset);
+    if(!event.target.closest(".map-search"))$("search-results").hidden=true;
+  });
   $("compare-model").addEventListener("change",() => { state.compare=new Set($("compare-model").value==="integral"?["1","-1"]:["5","4"]);compare(); });
   $("compare-selections").addEventListener("click",event=>{
     const button=event.target.closest("[data-compare]");
     if(!button)return;
     const id=button.dataset.compare;
     if(state.compare.has(id)){if(state.compare.size===1)return;state.compare.delete(id);}
-    else if(state.compare.size<4)state.compare.add(id);
+    else if(state.compare.size<($("compare-source").value==="compare"?2:4))state.compare.add(id);
     compare();
     $("compare-selections").querySelector('[data-compare="'+id+'"]').focus({preventScroll:true});
   });
@@ -410,15 +581,23 @@
   });
   $("ranks").addEventListener("click",event=>{const item=event.target.closest("[data-rank]");if(item)openAtlas($("compare-model").value,item.dataset.rank);});
   $("triage-summary").addEventListener("click",event=>{const item=event.target.closest("[data-category]");if(item){state.triage=item.dataset.category;triage();}});
+  $("society-controls").addEventListener("click",event=>{
+    const button=event.target.closest("[data-context]");
+    if (button){state.society=button.dataset.context;context();}
+  });
+  $("society-action").addEventListener("click",event=>{
+    const section=contextCharts[state.society];
+    if(section.preset){event.preventDefault();selectPreset(section.preset);}
+    else if(section.category)state.triage=section.category;
+  });
   $("export-series").addEventListener("click",exportSeries);
   $("see-noise").addEventListener("click",()=>openAtlas("exploratorio","-1"));
-  $("see-integral-noise").addEventListener("click",()=>openAtlas("integral","-1"));
   for(const id of ["rank-start","rank-end"]) $(id).replaceChildren(...periods.map((label,i)=>new Option(label,String(i))));
   $("rank-end").value="5";
   document.querySelector(".hero-wave").innerHTML=data.anos.filter((_,i)=>i%2===0).map((_,i)=>{
     const j=i*2, count=data.cobertura_anual.mb[j]+data.cobertura_anual.kg[j];
     return '<i style="--amplitude:'+Math.min(98,15+count/17)+'%;--shift:'+((i%4)*3-5)+'px"></i>';
   }).join("");
-  window.addEventListener("hashchange",navigate);
+  window.addEventListener("hashchange",()=>{if(location.hash!=="#conteudo")navigate();});
   navigate();
 })();
